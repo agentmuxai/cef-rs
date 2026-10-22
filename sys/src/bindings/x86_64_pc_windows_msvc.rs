@@ -27200,6 +27200,20 @@ pub struct _cef_browser_host_t {
     pub get_runtime_style: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t) -> cef_runtime_style_t,
     >,
+    #[doc = "\n AgentMux extension (agentmuxai/cef, Discard API): discards the page to\n free its renderer, keeping the browser and its navigation history. Call\n load_if_necessary() to load it again. Returns false (0) if it can't be\n discarded now (the WebContentsDiscard feature is off, it is already\n discarded, or a navigation is about to commit). |callback| is optional.\n UI thread only. Only present in a libcef built with that patch: check\n base.base.size before reading it.\n"]
+    pub discard: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_browser_host_t,
+            callback: *mut _cef_completion_callback_t,
+        ) -> ::std::os::raw::c_int,
+    >,
+    #[doc = "\n AgentMux extension: returns true (1) if the page was discarded and hasn't\n loaded again since. UI thread only. Check base.base.size first.\n"]
+    pub is_discarded: ::std::option::Option<
+        unsafe extern "C" fn(self_: *mut _cef_browser_host_t) -> ::std::os::raw::c_int,
+    >,
+    #[doc = "\n AgentMux extension: loads the current navigation entry again if the\n browser needs it (after discard()), as a history navigation, so the page\n gets back its saved state. UI thread only. Check base.base.size first.\n"]
+    pub load_if_necessary:
+        ::std::option::Option<unsafe extern "C" fn(self_: *mut _cef_browser_host_t)>,
     #[doc = "\n Send a complete portable keyboard snapshot. Key identity and text are\n preserved without consulting the receiving keyboard layout. Zero timestamp\n uses the dispatch time. Invalid snapshots are ignored with a warning,\n including unsupported types/modifier bits, invalid nonzero DOM encodings,\n negative timestamps, unterminated text buffers, and is_system_key values\n other than zero or one. Supports off-screen and native browser views. May\n be called on any thread.\n\n For windowed browsers, events are forwarded directly to the focused web-\n content renderer, bypassing the native browser view's key-event entry\n point. This does not dispatch input to other native controls or run native\n IME processing. Browser keyboard callbacks and unhandled-event fallback\n handling still apply, including Views accelerator handling.\n\n Text in CEF_KEY_EVENT_RAWKEYDOWN is metadata and does not generate a\n CEF_KEY_EVENT_CHAR event. For ordinary portable typing, send separate\n RAWKEYDOWN, CHAR, and KEYUP events. Native key conversion alone does not\n perform text insertion or IME composition. For off-screen IME composition,\n use ImeSetComposition and related functions.\n"]
     pub send_keyboard_event: ::std::option::Option<
         unsafe extern "C" fn(
@@ -27235,7 +27249,7 @@ pub struct _cef_browser_host_t {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 624usize];
+    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 648usize];
     ["Alignment of _cef_browser_host_t"][::std::mem::align_of::<_cef_browser_host_t>() - 8usize];
     ["Offset of field: _cef_browser_host_t::base"]
         [::std::mem::offset_of!(_cef_browser_host_t, base) - 0usize];
@@ -27375,16 +27389,22 @@ const _: () = {
         [::std::mem::offset_of!(_cef_browser_host_t, is_render_process_unresponsive) - 568usize];
     ["Offset of field: _cef_browser_host_t::get_runtime_style"]
         [::std::mem::offset_of!(_cef_browser_host_t, get_runtime_style) - 576usize];
+    ["Offset of field: _cef_browser_host_t::discard"]
+        [::std::mem::offset_of!(_cef_browser_host_t, discard) - 584usize];
+    ["Offset of field: _cef_browser_host_t::is_discarded"]
+        [::std::mem::offset_of!(_cef_browser_host_t, is_discarded) - 592usize];
+    ["Offset of field: _cef_browser_host_t::load_if_necessary"]
+        [::std::mem::offset_of!(_cef_browser_host_t, load_if_necessary) - 600usize];
     ["Offset of field: _cef_browser_host_t::send_keyboard_event"]
-        [::std::mem::offset_of!(_cef_browser_host_t, send_keyboard_event) - 584usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, send_keyboard_event) - 608usize];
     ["Offset of field: _cef_browser_host_t::send_mouse_event"]
-        [::std::mem::offset_of!(_cef_browser_host_t, send_mouse_event) - 592usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, send_mouse_event) - 616usize];
     ["Offset of field: _cef_browser_host_t::send_gesture_event"]
-        [::std::mem::offset_of!(_cef_browser_host_t, send_gesture_event) - 600usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, send_gesture_event) - 624usize];
     ["Offset of field: _cef_browser_host_t::send_wheel_event"]
-        [::std::mem::offset_of!(_cef_browser_host_t, send_wheel_event) - 608usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, send_wheel_event) - 632usize];
     ["Offset of field: _cef_browser_host_t::set_ax_viewport_collapse"]
-        [::std::mem::offset_of!(_cef_browser_host_t, set_ax_viewport_collapse) - 616usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, set_ax_viewport_collapse) - 640usize];
 };
 #[doc = "\n Structure used to represent the browser process aspects of a browser. The\n functions of this structure can only be called in the browser process. They\n may be called on any thread in that process unless otherwise indicated in\n the comments.\n\n NOTE: This struct is allocated DLL-side.\n"]
 pub type cef_browser_host_t = _cef_browser_host_t;
