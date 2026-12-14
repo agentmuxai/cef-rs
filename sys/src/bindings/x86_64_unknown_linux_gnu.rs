@@ -16748,9 +16748,7 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_MEDIASTREAM_CAMERA = 9,
     #[doc = " This setting governs both popups and unwanted redirects like tab-unders\n and framebusting."]
     CEF_CONTENT_SETTING_TYPE_PROTOCOL_HANDLERS = 10,
-    #[doc = " This setting governs both popups and unwanted redirects like tab-unders\n and framebusting."]
-    CEF_CONTENT_SETTING_TYPE_DEPRECATED_PPAPI_BROKER = 11,
-    #[doc = " This setting governs both popups and unwanted redirects like tab-unders\n and framebusting."]
+    CEF_CONTENT_SETTING_TYPE_DEPRECATED_PPAPI_BROKER_DEPRECATED = 11,
     CEF_CONTENT_SETTING_TYPE_AUTOMATIC_DOWNLOADS = 12,
     #[doc = " Advanced device-specific functions on MIDI devices. MIDI-SysEx\n communications can be used for changing the MIDI device's persistent state\n such as firmware."]
     CEF_CONTENT_SETTING_TYPE_MIDI_SYSEX = 13,
@@ -16784,8 +16782,7 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_CLIENT_HINTS = 31,
     #[doc = " Generic Sensor API covering ambient-light-sensor, accelerometer, gyroscope\n and magnetometer are all mapped to a single content_settings_type.\n Setting for the Generic Sensor API covering ambient-light-sensor,\n accelerometer, gyroscope and magnetometer. These are all mapped to a\n single ContentSettingsType."]
     CEF_CONTENT_SETTING_TYPE_SENSORS = 32,
-    #[doc = " Content setting which stores whether or not the user has granted the site\n permission to respond to accessibility events, which can be used to\n provide a custom accessibility experience. Requires explicit user consent\n because some users may not want sites to know they're using assistive\n technology. Deprecated in M131."]
-    CEF_CONTENT_SETTING_TYPE_DEPRECATED_ACCESSIBILITY_EVENTS = 33,
+    CEF_CONTENT_SETTING_TYPE_DEPRECATED_ACCESSIBILITY_EVENTS_DEPRECATED = 33,
     #[doc = " Used to store whether to allow a website to install a payment handler."]
     CEF_CONTENT_SETTING_TYPE_PAYMENT_HANDLER = 34,
     #[doc = " Content setting which stores whether to allow sites to ask for permission\n to access USB devices. If this is allowed specific device permissions are\n stored under USB_CHOOSER_DATA."]
@@ -16857,8 +16854,7 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_HTTP_ALLOWED = 68,
     #[doc = " Stores metadata related to form fill, such as e.g. whether user data was\n autofilled on a specific website."]
     CEF_CONTENT_SETTING_TYPE_FORMFILL_METADATA = 69,
-    #[doc = " Setting to indicate that there is an active federated sign-in session\n between a specified relying party and a specified identity provider for\n a specified account. When this is present it allows access to session\n management capabilities between the sites. This setting is associated\n with the relying party's origin."]
-    CEF_CONTENT_SETTING_TYPE_DEPRECATED_FEDERATED_IDENTITY_ACTIVE_SESSION = 70,
+    CEF_CONTENT_SETTING_TYPE_DEPRECATED_FEDERATED_IDENTITY_ACTIVE_SESSION_DEPRECATED = 70,
     #[doc = " Setting to indicate whether Chrome should automatically apply darkening to\n web content."]
     CEF_CONTENT_SETTING_TYPE_AUTO_DARK_WEB_CONTENT = 71,
     #[doc = " Setting to indicate whether Chrome should request the desktop view of a\n site instead of the mobile one."]
@@ -16867,8 +16863,7 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_FEDERATED_IDENTITY_API = 73,
     #[doc = " Stores notification interactions per origin for the past 90 days.\n Interactions per origin are pre-aggregated over seven-day windows: A\n notification interaction or display is assigned to the last Monday\n midnight in local time."]
     CEF_CONTENT_SETTING_TYPE_NOTIFICATION_INTERACTIONS = 74,
-    #[doc = " Website setting which stores the last reduced accept language negotiated\n for a given origin, to be used on future visits to the origin."]
-    CEF_CONTENT_SETTING_TYPE_REDUCED_ACCEPT_LANGUAGE = 75,
+    CEF_CONTENT_SETTING_TYPE_REDUCED_ACCEPT_LANGUAGE_DEPRECATED = 75,
     #[doc = " Website setting which is used for NotificationPermissionReviewService to\n store origin blocklist from review notification permissions feature."]
     CEF_CONTENT_SETTING_TYPE_NOTIFICATION_PERMISSION_REVIEW = 76,
     CEF_CONTENT_SETTING_TYPE_PRIVATE_NETWORK_GUARD_DEPRECATED = 77,
@@ -16877,8 +16872,7 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_FEDERATED_IDENTITY_IDENTITY_PROVIDER_SIGNIN_STATUS = 79,
     #[doc = " Website setting which is used for RevokedPermissionsService to\n store revoked permissions of unused sites from unused site permissions\n feature."]
     CEF_CONTENT_SETTING_TYPE_REVOKED_UNUSED_SITE_PERMISSIONS = 80,
-    #[doc = " Similar to STORAGE_ACCESS, but applicable at the page-level rather than\n being specific to a frame."]
-    CEF_CONTENT_SETTING_TYPE_TOP_LEVEL_STORAGE_ACCESS = 81,
+    CEF_CONTENT_SETTING_TYPE_TOP_LEVEL_STORAGE_ACCESS_DEPRECATED = 81,
     #[doc = " Setting to indicate whether user has opted in to allowing auto re-authn\n via the FedCM API."]
     CEF_CONTENT_SETTING_TYPE_FEDERATED_IDENTITY_AUTO_REAUTHN_PERMISSION = 82,
     #[doc = " Website setting which stores whether the user has explicitly registered\n a website as an identity-provider."]
@@ -16970,7 +16964,11 @@ pub enum cef_content_setting_types_t {
     CEF_CONTENT_SETTING_TYPE_INLINE_CUE_MENU = 130,
     #[doc = " Stores allowlist decisions for Suspicious Site Warnings."]
     CEF_CONTENT_SETTING_TYPE_SUSPICIOUS_SITE_WARNING_DATA = 131,
-    CEF_CONTENT_SETTING_TYPE_NUM_VALUES = 132,
+    #[doc = " Website setting which stores per-site dismissal metadata for the WebAuthn\n ambient sign-in prompt."]
+    CEF_CONTENT_SETTING_TYPE_WEBAUTHN_AMBIENT_SIGNIN_DATA = 132,
+    #[doc = " Setting for the WebAuthn remoteClientDataJSON extension. Permission status\n is derived from per-origin enterprise policy, without a user-facing\n setting\n or prompt."]
+    CEF_CONTENT_SETTING_TYPE_PUBLIC_KEY_CREDENTIALS_REMOTE_CLIENT_DATA_JSON = 133,
+    CEF_CONTENT_SETTING_TYPE_NUM_VALUES = 134,
 }
 #[repr(u32)]
 #[non_exhaustive]
@@ -17059,6 +17057,571 @@ const _: () = {
 };
 #[doc = "\n Structure representing insets.\n"]
 pub type cef_insets_t = _cef_insets_t;
+#[repr(u32)]
+#[non_exhaustive]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_dom_code_t {
+    CEF_DOM_CODE_NONE = 0,
+    CEF_DOM_CODE_HYPER = 16,
+    CEF_DOM_CODE_SUPER = 17,
+    CEF_DOM_CODE_FN_LOCK = 19,
+    CEF_DOM_CODE_SUSPEND = 20,
+    CEF_DOM_CODE_RESUME = 21,
+    CEF_DOM_CODE_TURBO = 22,
+    CEF_DOM_CODE_SLEEP = 65666,
+    CEF_DOM_CODE_WAKE_UP = 65667,
+    CEF_DOM_CODE_FN = 65687,
+    CEF_DOM_CODE_DO_NOT_DISTURB = 65691,
+    CEF_DOM_CODE_MICROPHONE_MUTE_TOGGLE = 65705,
+    CEF_DOM_CODE_ACCESSIBILITY = 65706,
+    CEF_DOM_CODE_DISPLAY_TOGGLE_INT_EXT = 65717,
+    CEF_DOM_CODE_USB_RESERVED = 458752,
+    CEF_DOM_CODE_USB_ERROR_ROLL_OVER = 458753,
+    CEF_DOM_CODE_USB_POST_FAIL = 458754,
+    CEF_DOM_CODE_USB_ERROR_UNDEFINED = 458755,
+    CEF_DOM_CODE_US_A = 458756,
+    CEF_DOM_CODE_US_B = 458757,
+    CEF_DOM_CODE_US_C = 458758,
+    CEF_DOM_CODE_US_D = 458759,
+    CEF_DOM_CODE_US_E = 458760,
+    CEF_DOM_CODE_US_F = 458761,
+    CEF_DOM_CODE_US_G = 458762,
+    CEF_DOM_CODE_US_H = 458763,
+    CEF_DOM_CODE_US_I = 458764,
+    CEF_DOM_CODE_US_J = 458765,
+    CEF_DOM_CODE_US_K = 458766,
+    CEF_DOM_CODE_US_L = 458767,
+    CEF_DOM_CODE_US_M = 458768,
+    CEF_DOM_CODE_US_N = 458769,
+    CEF_DOM_CODE_US_O = 458770,
+    CEF_DOM_CODE_US_P = 458771,
+    CEF_DOM_CODE_US_Q = 458772,
+    CEF_DOM_CODE_US_R = 458773,
+    CEF_DOM_CODE_US_S = 458774,
+    CEF_DOM_CODE_US_T = 458775,
+    CEF_DOM_CODE_US_U = 458776,
+    CEF_DOM_CODE_US_V = 458777,
+    CEF_DOM_CODE_US_W = 458778,
+    CEF_DOM_CODE_US_X = 458779,
+    CEF_DOM_CODE_US_Y = 458780,
+    CEF_DOM_CODE_US_Z = 458781,
+    CEF_DOM_CODE_DIGIT1 = 458782,
+    CEF_DOM_CODE_DIGIT2 = 458783,
+    CEF_DOM_CODE_DIGIT3 = 458784,
+    CEF_DOM_CODE_DIGIT4 = 458785,
+    CEF_DOM_CODE_DIGIT5 = 458786,
+    CEF_DOM_CODE_DIGIT6 = 458787,
+    CEF_DOM_CODE_DIGIT7 = 458788,
+    CEF_DOM_CODE_DIGIT8 = 458789,
+    CEF_DOM_CODE_DIGIT9 = 458790,
+    CEF_DOM_CODE_DIGIT0 = 458791,
+    CEF_DOM_CODE_ENTER = 458792,
+    CEF_DOM_CODE_ESCAPE = 458793,
+    CEF_DOM_CODE_BACKSPACE = 458794,
+    CEF_DOM_CODE_TAB = 458795,
+    CEF_DOM_CODE_SPACE = 458796,
+    CEF_DOM_CODE_MINUS = 458797,
+    CEF_DOM_CODE_EQUAL = 458798,
+    CEF_DOM_CODE_BRACKET_LEFT = 458799,
+    CEF_DOM_CODE_BRACKET_RIGHT = 458800,
+    CEF_DOM_CODE_BACKSLASH = 458801,
+    CEF_DOM_CODE_SEMICOLON = 458803,
+    CEF_DOM_CODE_QUOTE = 458804,
+    CEF_DOM_CODE_BACKQUOTE = 458805,
+    CEF_DOM_CODE_COMMA = 458806,
+    CEF_DOM_CODE_PERIOD = 458807,
+    CEF_DOM_CODE_SLASH = 458808,
+    CEF_DOM_CODE_CAPS_LOCK = 458809,
+    CEF_DOM_CODE_F1 = 458810,
+    CEF_DOM_CODE_F2 = 458811,
+    CEF_DOM_CODE_F3 = 458812,
+    CEF_DOM_CODE_F4 = 458813,
+    CEF_DOM_CODE_F5 = 458814,
+    CEF_DOM_CODE_F6 = 458815,
+    CEF_DOM_CODE_F7 = 458816,
+    CEF_DOM_CODE_F8 = 458817,
+    CEF_DOM_CODE_F9 = 458818,
+    CEF_DOM_CODE_F10 = 458819,
+    CEF_DOM_CODE_F11 = 458820,
+    CEF_DOM_CODE_F12 = 458821,
+    CEF_DOM_CODE_PRINT_SCREEN = 458822,
+    CEF_DOM_CODE_SCROLL_LOCK = 458823,
+    CEF_DOM_CODE_PAUSE = 458824,
+    CEF_DOM_CODE_INSERT = 458825,
+    CEF_DOM_CODE_HOME = 458826,
+    CEF_DOM_CODE_PAGE_UP = 458827,
+    CEF_DOM_CODE_DEL = 458828,
+    CEF_DOM_CODE_END = 458829,
+    CEF_DOM_CODE_PAGE_DOWN = 458830,
+    CEF_DOM_CODE_ARROW_RIGHT = 458831,
+    CEF_DOM_CODE_ARROW_LEFT = 458832,
+    CEF_DOM_CODE_ARROW_DOWN = 458833,
+    CEF_DOM_CODE_ARROW_UP = 458834,
+    CEF_DOM_CODE_NUM_LOCK = 458835,
+    CEF_DOM_CODE_NUMPAD_DIVIDE = 458836,
+    CEF_DOM_CODE_NUMPAD_MULTIPLY = 458837,
+    CEF_DOM_CODE_NUMPAD_SUBTRACT = 458838,
+    CEF_DOM_CODE_NUMPAD_ADD = 458839,
+    CEF_DOM_CODE_NUMPAD_ENTER = 458840,
+    CEF_DOM_CODE_NUMPAD1 = 458841,
+    CEF_DOM_CODE_NUMPAD2 = 458842,
+    CEF_DOM_CODE_NUMPAD3 = 458843,
+    CEF_DOM_CODE_NUMPAD4 = 458844,
+    CEF_DOM_CODE_NUMPAD5 = 458845,
+    CEF_DOM_CODE_NUMPAD6 = 458846,
+    CEF_DOM_CODE_NUMPAD7 = 458847,
+    CEF_DOM_CODE_NUMPAD8 = 458848,
+    CEF_DOM_CODE_NUMPAD9 = 458849,
+    CEF_DOM_CODE_NUMPAD0 = 458850,
+    CEF_DOM_CODE_NUMPAD_DECIMAL = 458851,
+    CEF_DOM_CODE_INTL_BACKSLASH = 458852,
+    CEF_DOM_CODE_CONTEXT_MENU = 458853,
+    CEF_DOM_CODE_POWER = 458854,
+    CEF_DOM_CODE_NUMPAD_EQUAL = 458855,
+    CEF_DOM_CODE_F13 = 458856,
+    CEF_DOM_CODE_F14 = 458857,
+    CEF_DOM_CODE_F15 = 458858,
+    CEF_DOM_CODE_F16 = 458859,
+    CEF_DOM_CODE_F17 = 458860,
+    CEF_DOM_CODE_F18 = 458861,
+    CEF_DOM_CODE_F19 = 458862,
+    CEF_DOM_CODE_F20 = 458863,
+    CEF_DOM_CODE_F21 = 458864,
+    CEF_DOM_CODE_F22 = 458865,
+    CEF_DOM_CODE_F23 = 458866,
+    CEF_DOM_CODE_F24 = 458867,
+    CEF_DOM_CODE_OPEN = 458868,
+    CEF_DOM_CODE_HELP = 458869,
+    CEF_DOM_CODE_SELECT = 458871,
+    CEF_DOM_CODE_AGAIN = 458873,
+    CEF_DOM_CODE_UNDO = 458874,
+    CEF_DOM_CODE_CUT = 458875,
+    CEF_DOM_CODE_COPY = 458876,
+    CEF_DOM_CODE_PASTE = 458877,
+    CEF_DOM_CODE_FIND = 458878,
+    CEF_DOM_CODE_VOLUME_MUTE = 458879,
+    CEF_DOM_CODE_VOLUME_UP = 458880,
+    CEF_DOM_CODE_VOLUME_DOWN = 458881,
+    CEF_DOM_CODE_NUMPAD_COMMA = 458885,
+    CEF_DOM_CODE_INTL_RO = 458887,
+    CEF_DOM_CODE_KANA_MODE = 458888,
+    CEF_DOM_CODE_INTL_YEN = 458889,
+    CEF_DOM_CODE_CONVERT = 458890,
+    CEF_DOM_CODE_NON_CONVERT = 458891,
+    CEF_DOM_CODE_LANG1 = 458896,
+    CEF_DOM_CODE_LANG2 = 458897,
+    CEF_DOM_CODE_LANG3 = 458898,
+    CEF_DOM_CODE_LANG4 = 458899,
+    CEF_DOM_CODE_LANG5 = 458900,
+    CEF_DOM_CODE_ABORT = 458907,
+    CEF_DOM_CODE_PROPS = 458915,
+    CEF_DOM_CODE_NUMPAD_PAREN_LEFT = 458934,
+    CEF_DOM_CODE_NUMPAD_PAREN_RIGHT = 458935,
+    CEF_DOM_CODE_NUMPAD_BACKSPACE = 458939,
+    CEF_DOM_CODE_NUMPAD_MEMORY_STORE = 458960,
+    CEF_DOM_CODE_NUMPAD_MEMORY_RECALL = 458961,
+    CEF_DOM_CODE_NUMPAD_MEMORY_CLEAR = 458962,
+    CEF_DOM_CODE_NUMPAD_MEMORY_ADD = 458963,
+    CEF_DOM_CODE_NUMPAD_MEMORY_SUBTRACT = 458964,
+    CEF_DOM_CODE_NUMPAD_SIGN_CHANGE = 458967,
+    CEF_DOM_CODE_NUMPAD_CLEAR = 458968,
+    CEF_DOM_CODE_NUMPAD_CLEAR_ENTRY = 458969,
+    CEF_DOM_CODE_CONTROL_LEFT = 458976,
+    CEF_DOM_CODE_SHIFT_LEFT = 458977,
+    CEF_DOM_CODE_ALT_LEFT = 458978,
+    CEF_DOM_CODE_META_LEFT = 458979,
+    CEF_DOM_CODE_CONTROL_RIGHT = 458980,
+    CEF_DOM_CODE_SHIFT_RIGHT = 458981,
+    CEF_DOM_CODE_ALT_RIGHT = 458982,
+    CEF_DOM_CODE_META_RIGHT = 458983,
+    CEF_DOM_CODE_INFO = 786528,
+    CEF_DOM_CODE_CLOSED_CAPTION_TOGGLE = 786529,
+    CEF_DOM_CODE_BRIGHTNESS_UP = 786543,
+    CEF_DOM_CODE_BRIGHTNESS_DOWN = 786544,
+    CEF_DOM_CODE_BRIGHTNESS_TOGGLE = 786546,
+    CEF_DOM_CODE_BRIGHTNESS_MINIMIUM = 786547,
+    CEF_DOM_CODE_BRIGHTNESS_MAXIMUM = 786548,
+    CEF_DOM_CODE_BRIGHTNESS_AUTO = 786549,
+    CEF_DOM_CODE_CAMERA_ACCESS_TOGGLE = 786552,
+    CEF_DOM_CODE_KBD_ILLUM_UP = 786553,
+    CEF_DOM_CODE_KBD_ILLUM_DOWN = 786554,
+    CEF_DOM_CODE_KEYBOARD_BACKLIGHT_TOGGLE = 786556,
+    CEF_DOM_CODE_MEDIA_LAST = 786563,
+    CEF_DOM_CODE_LAUNCH_PHONE = 786572,
+    CEF_DOM_CODE_PROGRAM_GUIDE = 786573,
+    CEF_DOM_CODE_EXIT = 786580,
+    CEF_DOM_CODE_CHANNEL_UP = 786588,
+    CEF_DOM_CODE_CHANNEL_DOWN = 786589,
+    CEF_DOM_CODE_MEDIA_PLAY = 786608,
+    CEF_DOM_CODE_MEDIA_PAUSE = 786609,
+    CEF_DOM_CODE_MEDIA_RECORD = 786610,
+    CEF_DOM_CODE_MEDIA_FAST_FORWARD = 786611,
+    CEF_DOM_CODE_MEDIA_REWIND = 786612,
+    CEF_DOM_CODE_MEDIA_TRACK_NEXT = 786613,
+    CEF_DOM_CODE_MEDIA_TRACK_PREVIOUS = 786614,
+    CEF_DOM_CODE_MEDIA_STOP = 786615,
+    CEF_DOM_CODE_EJECT = 786616,
+    CEF_DOM_CODE_MEDIA_PLAY_PAUSE = 786637,
+    CEF_DOM_CODE_SPEECH_INPUT_TOGGLE = 786639,
+    CEF_DOM_CODE_DICTATE = 786648,
+    CEF_DOM_CODE_EMOJI_PICKER = 786649,
+    CEF_DOM_CODE_BASS_BOOST = 786661,
+    CEF_DOM_CODE_MEDIA_SELECT = 786819,
+    CEF_DOM_CODE_LAUNCH_WORD_PROCESSOR = 786820,
+    CEF_DOM_CODE_LAUNCH_SPREADSHEET = 786822,
+    CEF_DOM_CODE_LAUNCH_MAIL = 786826,
+    CEF_DOM_CODE_LAUNCH_CONTACTS = 786829,
+    CEF_DOM_CODE_LAUNCH_CALENDAR = 786830,
+    CEF_DOM_CODE_LAUNCH_APP2 = 786834,
+    CEF_DOM_CODE_LAUNCH_APP1 = 786836,
+    CEF_DOM_CODE_LAUNCH_INTERNET_BROWSER = 786838,
+    CEF_DOM_CODE_LOG_OFF = 786844,
+    CEF_DOM_CODE_LOCK_SCREEN = 786846,
+    CEF_DOM_CODE_LAUNCH_CONTROL_PANEL = 786847,
+    CEF_DOM_CODE_SELECT_TASK = 786850,
+    CEF_DOM_CODE_LAUNCH_DOCUMENTS = 786855,
+    CEF_DOM_CODE_SPELL_CHECK = 786859,
+    CEF_DOM_CODE_LAUNCH_KEYBOARD_LAYOUT = 786862,
+    CEF_DOM_CODE_LAUNCH_SCREEN_SAVER = 786865,
+    CEF_DOM_CODE_LAUNCH_ASSISTANT = 786891,
+    CEF_DOM_CODE_LAUNCH_AUDIO_BROWSER = 786871,
+    CEF_DOM_CODE_NEW = 786945,
+    CEF_DOM_CODE_CLOSE = 786947,
+    CEF_DOM_CODE_SAVE = 786951,
+    CEF_DOM_CODE_PRINT = 786952,
+    CEF_DOM_CODE_BROWSER_SEARCH = 786977,
+    CEF_DOM_CODE_BROWSER_HOME = 786979,
+    CEF_DOM_CODE_BROWSER_BACK = 786980,
+    CEF_DOM_CODE_BROWSER_FORWARD = 786981,
+    CEF_DOM_CODE_BROWSER_STOP = 786982,
+    CEF_DOM_CODE_BROWSER_REFRESH = 786983,
+    CEF_DOM_CODE_BROWSER_FAVORITES = 786986,
+    CEF_DOM_CODE_ZOOM_IN = 786989,
+    CEF_DOM_CODE_ZOOM_OUT = 786990,
+    CEF_DOM_CODE_ZOOM_TOGGLE = 786994,
+    CEF_DOM_CODE_REDO = 787065,
+    CEF_DOM_CODE_MAIL_REPLY = 787081,
+    CEF_DOM_CODE_MAIL_FORWARD = 787083,
+    CEF_DOM_CODE_MAIL_SEND = 787084,
+    CEF_DOM_CODE_KEYBOARD_LAYOUT_SELECT = 787101,
+    CEF_DOM_CODE_SHOW_ALL_WINDOWS = 787103,
+    CEF_DOM_CODE_ALL_APPLICATIONS = 787106,
+    CEF_DOM_CODE_PRIVACY_SCREEN_TOGGLE = 787152,
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = " Encoded logical keys. Use bitwise OR to combine a Unicode scalar with\n CEF_DOM_KEY_UNICODE_FLAG, or a dead-key combining character with\n CEF_DOM_KEY_DEAD_FLAG. Named values come from Chromium's table."]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_dom_key_t {
+    CEF_DOM_KEY_NONE = 0,
+    CEF_DOM_KEY_UNICODE_FLAG = 4194304,
+    CEF_DOM_KEY_DEAD_FLAG = 6291456,
+    CEF_DOM_KEY_BACKSPACE = 4194312,
+    CEF_DOM_KEY_TAB = 4194313,
+    CEF_DOM_KEY_ENTER = 4194317,
+    CEF_DOM_KEY_ESCAPE = 4194331,
+    CEF_DOM_KEY_DEL = 4194431,
+    CEF_DOM_KEY_UNIDENTIFIED = 2097153,
+    CEF_DOM_KEY_ACCEL = 2097409,
+    CEF_DOM_KEY_ALT = 2097410,
+    CEF_DOM_KEY_ALT_GRAPH = 2097411,
+    CEF_DOM_KEY_CAPS_LOCK = 2097412,
+    CEF_DOM_KEY_CONTROL = 2097413,
+    CEF_DOM_KEY_FN = 2097414,
+    CEF_DOM_KEY_FN_LOCK = 2097415,
+    CEF_DOM_KEY_HYPER = 2097416,
+    CEF_DOM_KEY_META = 2097417,
+    CEF_DOM_KEY_NUM_LOCK = 2097418,
+    CEF_DOM_KEY_SCROLL_LOCK = 2097420,
+    CEF_DOM_KEY_SHIFT = 2097421,
+    CEF_DOM_KEY_SUPER = 2097422,
+    CEF_DOM_KEY_SYMBOL = 2097423,
+    CEF_DOM_KEY_SYMBOL_LOCK = 2097424,
+    CEF_DOM_KEY_SHIFT_LEVEL5 = 2097425,
+    CEF_DOM_KEY_ALT_GRAPH_LATCH = 2097426,
+    CEF_DOM_KEY_ARROW_DOWN = 2097921,
+    CEF_DOM_KEY_ARROW_LEFT = 2097922,
+    CEF_DOM_KEY_ARROW_RIGHT = 2097923,
+    CEF_DOM_KEY_ARROW_UP = 2097924,
+    CEF_DOM_KEY_END = 2097925,
+    CEF_DOM_KEY_HOME = 2097926,
+    CEF_DOM_KEY_PAGE_DOWN = 2097927,
+    CEF_DOM_KEY_PAGE_UP = 2097928,
+    CEF_DOM_KEY_CLEAR = 2098177,
+    CEF_DOM_KEY_COPY = 2098178,
+    CEF_DOM_KEY_CR_SEL = 2098179,
+    CEF_DOM_KEY_CUT = 2098180,
+    CEF_DOM_KEY_ERASE_EOF = 2098181,
+    CEF_DOM_KEY_EX_SEL = 2098182,
+    CEF_DOM_KEY_INSERT = 2098183,
+    CEF_DOM_KEY_PASTE = 2098184,
+    CEF_DOM_KEY_REDO = 2098185,
+    CEF_DOM_KEY_UNDO = 2098186,
+    CEF_DOM_KEY_ACCEPT = 2098433,
+    CEF_DOM_KEY_AGAIN = 2098434,
+    CEF_DOM_KEY_ATTN = 2098435,
+    CEF_DOM_KEY_CANCEL = 2098436,
+    CEF_DOM_KEY_CONTEXT_MENU = 2098437,
+    CEF_DOM_KEY_EXECUTE = 2098438,
+    CEF_DOM_KEY_FIND = 2098439,
+    CEF_DOM_KEY_HELP = 2098440,
+    CEF_DOM_KEY_PAUSE = 2098441,
+    CEF_DOM_KEY_PLAY = 2098442,
+    CEF_DOM_KEY_PROPS = 2098443,
+    CEF_DOM_KEY_SELECT = 2098444,
+    CEF_DOM_KEY_ZOOM_IN = 2098445,
+    CEF_DOM_KEY_ZOOM_OUT = 2098446,
+    CEF_DOM_KEY_BRIGHTNESS_DOWN = 2098689,
+    CEF_DOM_KEY_BRIGHTNESS_UP = 2098690,
+    CEF_DOM_KEY_EJECT = 2098692,
+    CEF_DOM_KEY_LOG_OFF = 2098693,
+    CEF_DOM_KEY_POWER = 2098694,
+    CEF_DOM_KEY_POWER_OFF = 2098695,
+    CEF_DOM_KEY_PRINT_SCREEN = 2098696,
+    CEF_DOM_KEY_HIBERNATE = 2098697,
+    CEF_DOM_KEY_STANDBY = 2098698,
+    CEF_DOM_KEY_WAKE_UP = 2098699,
+    CEF_DOM_KEY_ALL_CANDIDATES = 2098945,
+    CEF_DOM_KEY_ALPHANUMERIC = 2098946,
+    CEF_DOM_KEY_CODE_INPUT = 2098947,
+    CEF_DOM_KEY_COMPOSE = 2098948,
+    CEF_DOM_KEY_CONVERT = 2098949,
+    CEF_DOM_KEY_FINAL_MODE = 2098950,
+    CEF_DOM_KEY_GROUP_FIRST = 2098951,
+    CEF_DOM_KEY_GROUP_LAST = 2098952,
+    CEF_DOM_KEY_GROUP_NEXT = 2098953,
+    CEF_DOM_KEY_GROUP_PREVIOUS = 2098954,
+    CEF_DOM_KEY_MODE_CHANGE = 2098955,
+    CEF_DOM_KEY_NEXT_CANDIDATE = 2098956,
+    CEF_DOM_KEY_NON_CONVERT = 2098957,
+    CEF_DOM_KEY_PREVIOUS_CANDIDATE = 2098958,
+    CEF_DOM_KEY_PROCESS = 2098959,
+    CEF_DOM_KEY_SINGLE_CANDIDATE = 2098960,
+    CEF_DOM_KEY_HANGUL_MODE = 2098961,
+    CEF_DOM_KEY_HANJA_MODE = 2098962,
+    CEF_DOM_KEY_JUNJA_MODE = 2098963,
+    CEF_DOM_KEY_EISU = 2098964,
+    CEF_DOM_KEY_HANKAKU = 2098965,
+    CEF_DOM_KEY_HIRAGANA = 2098966,
+    CEF_DOM_KEY_HIRAGANA_KATAKANA = 2098967,
+    CEF_DOM_KEY_KANA_MODE = 2098968,
+    CEF_DOM_KEY_KANJI_MODE = 2098969,
+    CEF_DOM_KEY_KATAKANA = 2098970,
+    CEF_DOM_KEY_ROMAJI = 2098971,
+    CEF_DOM_KEY_ZENKAKU = 2098972,
+    CEF_DOM_KEY_ZENKAKU_HANKAKU = 2098973,
+    CEF_DOM_KEY_F1 = 2099201,
+    CEF_DOM_KEY_F2 = 2099202,
+    CEF_DOM_KEY_F3 = 2099203,
+    CEF_DOM_KEY_F4 = 2099204,
+    CEF_DOM_KEY_F5 = 2099205,
+    CEF_DOM_KEY_F6 = 2099206,
+    CEF_DOM_KEY_F7 = 2099207,
+    CEF_DOM_KEY_F8 = 2099208,
+    CEF_DOM_KEY_F9 = 2099209,
+    CEF_DOM_KEY_F10 = 2099210,
+    CEF_DOM_KEY_F11 = 2099211,
+    CEF_DOM_KEY_F12 = 2099212,
+    CEF_DOM_KEY_F13 = 2099213,
+    CEF_DOM_KEY_F14 = 2099214,
+    CEF_DOM_KEY_F15 = 2099215,
+    CEF_DOM_KEY_F16 = 2099216,
+    CEF_DOM_KEY_F17 = 2099217,
+    CEF_DOM_KEY_F18 = 2099218,
+    CEF_DOM_KEY_F19 = 2099219,
+    CEF_DOM_KEY_F20 = 2099220,
+    CEF_DOM_KEY_F21 = 2099221,
+    CEF_DOM_KEY_F22 = 2099222,
+    CEF_DOM_KEY_F23 = 2099223,
+    CEF_DOM_KEY_F24 = 2099224,
+    CEF_DOM_KEY_SOFT1 = 2099457,
+    CEF_DOM_KEY_SOFT2 = 2099458,
+    CEF_DOM_KEY_SOFT3 = 2099459,
+    CEF_DOM_KEY_SOFT4 = 2099460,
+    CEF_DOM_KEY_SOFT5 = 2099461,
+    CEF_DOM_KEY_SOFT6 = 2099462,
+    CEF_DOM_KEY_SOFT7 = 2099463,
+    CEF_DOM_KEY_SOFT8 = 2099464,
+    CEF_DOM_KEY_CHANNEL_DOWN = 2100490,
+    CEF_DOM_KEY_CHANNEL_UP = 2100491,
+    CEF_DOM_KEY_CLOSE = 2099713,
+    CEF_DOM_KEY_MAIL_FORWARD = 2099714,
+    CEF_DOM_KEY_MAIL_REPLY = 2099715,
+    CEF_DOM_KEY_MAIL_SEND = 2099716,
+    CEF_DOM_KEY_MEDIA_CLOSE = 2100571,
+    CEF_DOM_KEY_MEDIA_FAST_FORWARD = 2100524,
+    CEF_DOM_KEY_MEDIA_PAUSE = 2100526,
+    CEF_DOM_KEY_MEDIA_PLAY = 2100527,
+    CEF_DOM_KEY_MEDIA_PLAY_PAUSE = 2099717,
+    CEF_DOM_KEY_MEDIA_RECORD = 2100528,
+    CEF_DOM_KEY_MEDIA_REWIND = 2100529,
+    CEF_DOM_KEY_MEDIA_STOP = 2099719,
+    CEF_DOM_KEY_MEDIA_TRACK_NEXT = 2099720,
+    CEF_DOM_KEY_MEDIA_TRACK_PREVIOUS = 2099721,
+    CEF_DOM_KEY_NEW = 2099722,
+    CEF_DOM_KEY_OPEN = 2099723,
+    CEF_DOM_KEY_PRINT = 2099724,
+    CEF_DOM_KEY_SAVE = 2099725,
+    CEF_DOM_KEY_SPELL_CHECK = 2099726,
+    CEF_DOM_KEY_KEY11 = 2101761,
+    CEF_DOM_KEY_KEY12 = 2101762,
+    CEF_DOM_KEY_AUDIO_BALANCE_LEFT = 2100481,
+    CEF_DOM_KEY_AUDIO_BALANCE_RIGHT = 2100482,
+    CEF_DOM_KEY_AUDIO_BASS_BOOST_DOWN = 2100483,
+    CEF_DOM_KEY_AUDIO_BASS_BOOST_TOGGLE = 2100738,
+    CEF_DOM_KEY_AUDIO_BASS_BOOST_UP = 2100484,
+    CEF_DOM_KEY_AUDIO_FADER_FRONT = 2100485,
+    CEF_DOM_KEY_AUDIO_FADER_REAR = 2100486,
+    CEF_DOM_KEY_AUDIO_SURROUND_MODE_NEXT = 2100487,
+    CEF_DOM_KEY_AUDIO_TREBLE_DOWN = 2100740,
+    CEF_DOM_KEY_AUDIO_TREBLE_UP = 2100741,
+    CEF_DOM_KEY_AUDIO_VOLUME_DOWN = 2099727,
+    CEF_DOM_KEY_AUDIO_VOLUME_UP = 2099728,
+    CEF_DOM_KEY_AUDIO_VOLUME_MUTE = 2099729,
+    CEF_DOM_KEY_MICROPHONE_TOGGLE = 2100742,
+    CEF_DOM_KEY_MICROPHONE_VOLUME_DOWN = 2100743,
+    CEF_DOM_KEY_MICROPHONE_VOLUME_UP = 2100744,
+    CEF_DOM_KEY_MICROPHONE_VOLUME_MUTE = 2100745,
+    CEF_DOM_KEY_SPEECH_CORRECTION_LIST = 2100993,
+    CEF_DOM_KEY_SPEECH_INPUT_TOGGLE = 2100994,
+    CEF_DOM_KEY_LAUNCH_MY_COMPUTER = 2099974,
+    CEF_DOM_KEY_LAUNCH_CALCULATOR = 2099969,
+    CEF_DOM_KEY_LAUNCH_CALENDAR = 2099970,
+    CEF_DOM_KEY_LAUNCH_CONTACTS = 2099980,
+    CEF_DOM_KEY_LAUNCH_MAIL = 2099971,
+    CEF_DOM_KEY_LAUNCH_MEDIA_PLAYER = 2099972,
+    CEF_DOM_KEY_LAUNCH_MUSIC_PLAYER = 2099973,
+    CEF_DOM_KEY_LAUNCH_PHONE = 2099981,
+    CEF_DOM_KEY_LAUNCH_SCREEN_SAVER = 2099975,
+    CEF_DOM_KEY_LAUNCH_SPREADSHEET = 2099976,
+    CEF_DOM_KEY_LAUNCH_WEB_BROWSER = 2099977,
+    CEF_DOM_KEY_LAUNCH_WEB_CAM = 2099978,
+    CEF_DOM_KEY_LAUNCH_WORD_PROCESSOR = 2099979,
+    CEF_DOM_KEY_LAUNCH_ASSISTANT = 2099982,
+    CEF_DOM_KEY_LAUNCH_CONTROL_PANEL = 2099983,
+    CEF_DOM_KEY_BROWSER_BACK = 2100225,
+    CEF_DOM_KEY_BROWSER_FAVORITES = 2100226,
+    CEF_DOM_KEY_BROWSER_FORWARD = 2100227,
+    CEF_DOM_KEY_BROWSER_HOME = 2100228,
+    CEF_DOM_KEY_BROWSER_REFRESH = 2100229,
+    CEF_DOM_KEY_BROWSER_SEARCH = 2100230,
+    CEF_DOM_KEY_BROWSER_STOP = 2100231,
+    CEF_DOM_KEY_APP_SWITCH = 2101249,
+    CEF_DOM_KEY_CALL = 2101250,
+    CEF_DOM_KEY_CAMERA = 2098691,
+    CEF_DOM_KEY_CAMERA_FOCUS = 2101251,
+    CEF_DOM_KEY_END_CALL = 2101252,
+    CEF_DOM_KEY_GO_BACK = 2101253,
+    CEF_DOM_KEY_GO_HOME = 2101254,
+    CEF_DOM_KEY_HEADSET_HOOK = 2101255,
+    CEF_DOM_KEY_LAST_NUMBER_REDIAL = 2101256,
+    CEF_DOM_KEY_NOTIFICATION = 2101257,
+    CEF_DOM_KEY_MANNER_MODE = 2101258,
+    CEF_DOM_KEY_VOICE_DIAL = 2101259,
+    CEF_DOM_KEY_TV = 2100553,
+    CEF_DOM_KEY_TV_3D_MODE = 2101505,
+    CEF_DOM_KEY_TV_ANTENNA_CABLE = 2101506,
+    CEF_DOM_KEY_TV_AUDIO_DESCRIPTION = 2101507,
+    CEF_DOM_KEY_TV_AUDIO_DESCRIPTION_MIX_DOWN = 2101508,
+    CEF_DOM_KEY_TV_AUDIO_DESCRIPTION_MIX_UP = 2101509,
+    CEF_DOM_KEY_TV_CONTENTS_MENU = 2101510,
+    CEF_DOM_KEY_TV_DATA_SERVICE = 2101511,
+    CEF_DOM_KEY_TV_INPUT = 2100554,
+    CEF_DOM_KEY_TV_INPUT_COMPONENT1 = 2101512,
+    CEF_DOM_KEY_TV_INPUT_COMPONENT2 = 2101513,
+    CEF_DOM_KEY_TV_INPUT_COMPOSITE1 = 2101514,
+    CEF_DOM_KEY_TV_INPUT_COMPOSITE2 = 2101515,
+    CEF_DOM_KEY_TV_INPUT_HDMI1 = 2101516,
+    CEF_DOM_KEY_TV_INPUT_HDMI2 = 2101517,
+    CEF_DOM_KEY_TV_INPUT_HDMI3 = 2101518,
+    CEF_DOM_KEY_TV_INPUT_HDMI4 = 2101519,
+    CEF_DOM_KEY_TV_INPUT_VGA1 = 2101520,
+    CEF_DOM_KEY_TV_MEDIA_CONTEXT = 2101521,
+    CEF_DOM_KEY_TV_NETWORK = 2101522,
+    CEF_DOM_KEY_TV_NUMBER_ENTRY = 2101523,
+    CEF_DOM_KEY_TV_POWER = 2100555,
+    CEF_DOM_KEY_TV_RADIO_SERVICE = 2101524,
+    CEF_DOM_KEY_TV_SATELLITE = 2101525,
+    CEF_DOM_KEY_TV_SATELLITE_BS = 2101526,
+    CEF_DOM_KEY_TV_SATELLITE_CS = 2101527,
+    CEF_DOM_KEY_TV_SATELLITE_TOGGLE = 2101528,
+    CEF_DOM_KEY_TV_TERRESTRIAL_ANALOG = 2101529,
+    CEF_DOM_KEY_TV_TERRESTRIAL_DIGITAL = 2101530,
+    CEF_DOM_KEY_TV_TIMER = 2101531,
+    CEF_DOM_KEY_AVR_INPUT = 2100488,
+    CEF_DOM_KEY_AVR_POWER = 2100489,
+    CEF_DOM_KEY_COLOR_F0_RED = 2100492,
+    CEF_DOM_KEY_COLOR_F1_GREEN = 2100493,
+    CEF_DOM_KEY_COLOR_F2_YELLOW = 2100494,
+    CEF_DOM_KEY_COLOR_F3_BLUE = 2100495,
+    CEF_DOM_KEY_COLOR_F4_GREY = 2100496,
+    CEF_DOM_KEY_COLOR_F5_BROWN = 2100497,
+    CEF_DOM_KEY_CLOSED_CAPTION_TOGGLE = 2100498,
+    CEF_DOM_KEY_DIMMER = 2100499,
+    CEF_DOM_KEY_DISPLAY_SWAP = 2100500,
+    CEF_DOM_KEY_DVR = 2100559,
+    CEF_DOM_KEY_EXIT = 2100501,
+    CEF_DOM_KEY_FAVORITE_CLEAR0 = 2100502,
+    CEF_DOM_KEY_FAVORITE_CLEAR1 = 2100503,
+    CEF_DOM_KEY_FAVORITE_CLEAR2 = 2100504,
+    CEF_DOM_KEY_FAVORITE_CLEAR3 = 2100505,
+    CEF_DOM_KEY_FAVORITE_RECALL0 = 2100506,
+    CEF_DOM_KEY_FAVORITE_RECALL1 = 2100507,
+    CEF_DOM_KEY_FAVORITE_RECALL2 = 2100508,
+    CEF_DOM_KEY_FAVORITE_RECALL3 = 2100509,
+    CEF_DOM_KEY_FAVORITE_STORE0 = 2100510,
+    CEF_DOM_KEY_FAVORITE_STORE1 = 2100511,
+    CEF_DOM_KEY_FAVORITE_STORE2 = 2100512,
+    CEF_DOM_KEY_FAVORITE_STORE3 = 2100513,
+    CEF_DOM_KEY_GUIDE = 2100514,
+    CEF_DOM_KEY_GUIDE_NEXT_DAY = 2100515,
+    CEF_DOM_KEY_GUIDE_PREVIOUS_DAY = 2100516,
+    CEF_DOM_KEY_INFO = 2100517,
+    CEF_DOM_KEY_INSTANT_REPLAY = 2100518,
+    CEF_DOM_KEY_LINK = 2100519,
+    CEF_DOM_KEY_LIST_PROGRAM = 2100520,
+    CEF_DOM_KEY_LIVE_CONTENT = 2100521,
+    CEF_DOM_KEY_LOCK = 2100522,
+    CEF_DOM_KEY_MEDIA_APPS = 2100523,
+    CEF_DOM_KEY_MEDIA_AUDIO_TRACK = 2100560,
+    CEF_DOM_KEY_MEDIA_LAST = 2100525,
+    CEF_DOM_KEY_MEDIA_SKIP_BACKWARD = 2100561,
+    CEF_DOM_KEY_MEDIA_SKIP_FORWARD = 2100562,
+    CEF_DOM_KEY_MEDIA_SKIP = 2100530,
+    CEF_DOM_KEY_MEDIA_STEP_BACKWARD = 2100563,
+    CEF_DOM_KEY_MEDIA_STEP_FORWARD = 2100564,
+    CEF_DOM_KEY_MEDIA_TOP_MENU = 2100565,
+    CEF_DOM_KEY_NAVIGATE_IN = 2100566,
+    CEF_DOM_KEY_NAVIGATE_NEXT = 2100567,
+    CEF_DOM_KEY_NAVIGATE_OUT = 2100568,
+    CEF_DOM_KEY_NAVIGATE_PREVIOUS = 2100569,
+    CEF_DOM_KEY_NEXT_FAVORITE_CHANNEL = 2100531,
+    CEF_DOM_KEY_NEXT_USER_PROFILE = 2100532,
+    CEF_DOM_KEY_ON_DEMAND = 2100533,
+    CEF_DOM_KEY_PAIRING = 2100570,
+    CEF_DOM_KEY_PINP_DOWN = 2100534,
+    CEF_DOM_KEY_PINP_MOVE = 2100535,
+    CEF_DOM_KEY_PINP_TOGGLE = 2100536,
+    CEF_DOM_KEY_PINP_UP = 2100537,
+    CEF_DOM_KEY_PLAY_SPEED_DOWN = 2100538,
+    CEF_DOM_KEY_PLAY_SPEED_RESET = 2100539,
+    CEF_DOM_KEY_PLAY_SPEED_UP = 2100540,
+    CEF_DOM_KEY_RANDOM_TOGGLE = 2100541,
+    CEF_DOM_KEY_RC_LOW_BATTERY = 2100542,
+    CEF_DOM_KEY_RECORD_SPEED_NEXT = 2100543,
+    CEF_DOM_KEY_RF_BYPASS = 2100544,
+    CEF_DOM_KEY_SCAN_CHANNELS_TOGGLE = 2100545,
+    CEF_DOM_KEY_SCREEN_MODE_NEXT = 2100546,
+    CEF_DOM_KEY_SETTINGS = 2100547,
+    CEF_DOM_KEY_SPLIT_SCREEN_TOGGLE = 2100548,
+    CEF_DOM_KEY_STB_INPUT = 2100549,
+    CEF_DOM_KEY_STB_POWER = 2100550,
+    CEF_DOM_KEY_SUBTITLE = 2100551,
+    CEF_DOM_KEY_TELETEXT = 2100552,
+    CEF_DOM_KEY_VIDEO_MODE_NEXT = 2100556,
+    CEF_DOM_KEY_WINK = 2100557,
+    CEF_DOM_KEY_ZOOM_TOGGLE = 2100558,
+}
 #[repr(u32)]
 #[non_exhaustive]
 #[doc = "\n Describes how to interpret the components of a pixel.\n"]
@@ -17316,6 +17879,657 @@ const _: () = {
 };
 #[doc = "\n Structure containing shared texture information for the OnAcceleratedPaint\n callback. Resources will be released to the underlying pool for reuse when\n the callback returns from client code.\n"]
 pub type cef_accelerated_paint_info_t = _cef_accelerated_paint_info_t;
+impl cef_event_flags_t {
+    pub const CEF_EVENTFLAG_NONE: cef_event_flags_t = cef_event_flags_t(0);
+    pub const CEF_EVENTFLAG_CAPS_LOCK_ON: cef_event_flags_t = cef_event_flags_t(1);
+    pub const CEF_EVENTFLAG_SHIFT_DOWN: cef_event_flags_t = cef_event_flags_t(2);
+    pub const CEF_EVENTFLAG_CONTROL_DOWN: cef_event_flags_t = cef_event_flags_t(4);
+    pub const CEF_EVENTFLAG_ALT_DOWN: cef_event_flags_t = cef_event_flags_t(8);
+    pub const CEF_EVENTFLAG_LEFT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(16);
+    pub const CEF_EVENTFLAG_MIDDLE_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(32);
+    pub const CEF_EVENTFLAG_RIGHT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(64);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_COMMAND_DOWN: cef_event_flags_t = cef_event_flags_t(128);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_NUM_LOCK_ON: cef_event_flags_t = cef_event_flags_t(256);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_IS_KEY_PAD: cef_event_flags_t = cef_event_flags_t(512);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_IS_LEFT: cef_event_flags_t = cef_event_flags_t(1024);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_IS_RIGHT: cef_event_flags_t = cef_event_flags_t(2048);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_ALTGR_DOWN: cef_event_flags_t = cef_event_flags_t(4096);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_IS_REPEAT: cef_event_flags_t = cef_event_flags_t(8192);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_PRECISION_SCROLLING_DELTA: cef_event_flags_t = cef_event_flags_t(16384);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_SCROLL_BY_PAGE: cef_event_flags_t = cef_event_flags_t(32768);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_BACK_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(65536);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_FORWARD_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(131072);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_TOUCH_ACCESSIBILITY: cef_event_flags_t = cef_event_flags_t(262144);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_FROM_TOUCH: cef_event_flags_t = cef_event_flags_t(524288);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_RELATIVE_MOTION: cef_event_flags_t = cef_event_flags_t(1048576);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_FN_DOWN: cef_event_flags_t = cef_event_flags_t(2097152);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_SYMBOL_DOWN: cef_event_flags_t = cef_event_flags_t(4194304);
+    #[doc = " macOS Command key."]
+    pub const CEF_EVENTFLAG_SCROLL_LOCK_ON: cef_event_flags_t = cef_event_flags_t(8388608);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_NONE: cef_event_flags_t = cef_event_flags_t(0);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_CAPS_LOCK_ON: cef_event_flags_t = cef_event_flags_t(1);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_SHIFT_DOWN: cef_event_flags_t = cef_event_flags_t(2);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_CONTROL_DOWN: cef_event_flags_t = cef_event_flags_t(4);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_ALT_DOWN: cef_event_flags_t = cef_event_flags_t(8);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_LEFT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(16);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_MIDDLE_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(32);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_RIGHT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(64);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_COMMAND_DOWN: cef_event_flags_t = cef_event_flags_t(128);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_NUM_LOCK_ON: cef_event_flags_t = cef_event_flags_t(256);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_IS_KEY_PAD: cef_event_flags_t = cef_event_flags_t(512);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_IS_LEFT: cef_event_flags_t = cef_event_flags_t(1024);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_IS_RIGHT: cef_event_flags_t = cef_event_flags_t(2048);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_ALTGR_DOWN: cef_event_flags_t = cef_event_flags_t(4096);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_IS_REPEAT: cef_event_flags_t = cef_event_flags_t(8192);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_PRECISION_SCROLLING_DELTA: cef_event_flags_t = cef_event_flags_t(16384);
+    #[doc = "\n Legacy names. Values match the corresponding CEF_EVENTFLAG_* constants.\n Do not add new values here; add them to the CEF_EVENTFLAG_* set above.\n"]
+    pub const EVENTFLAG_SCROLL_BY_PAGE: cef_event_flags_t = cef_event_flags_t(32768);
+}
+impl ::std::ops::BitOr<cef_event_flags_t> for cef_event_flags_t {
+    type Output = Self;
+    #[inline]
+    fn bitor(self, other: Self) -> Self {
+        cef_event_flags_t(self.0 | other.0)
+    }
+}
+impl ::std::ops::BitOrAssign for cef_event_flags_t {
+    #[inline]
+    fn bitor_assign(&mut self, rhs: cef_event_flags_t) {
+        self.0 |= rhs.0;
+    }
+}
+impl ::std::ops::BitAnd<cef_event_flags_t> for cef_event_flags_t {
+    type Output = Self;
+    #[inline]
+    fn bitand(self, other: Self) -> Self {
+        cef_event_flags_t(self.0 & other.0)
+    }
+}
+impl ::std::ops::BitAndAssign for cef_event_flags_t {
+    #[inline]
+    fn bitand_assign(&mut self, rhs: cef_event_flags_t) {
+        self.0 &= rhs.0;
+    }
+}
+#[repr(transparent)]
+#[doc = "\n Supported event bit flags.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub struct cef_event_flags_t(pub ::std::os::raw::c_uint);
+impl cef_key_event_type_t {
+    pub const KEYEVENT_RAWKEYDOWN: cef_key_event_type_t =
+        cef_key_event_type_t::CEF_KEY_EVENT_RAWKEYDOWN;
+}
+impl cef_key_event_type_t {
+    pub const KEYEVENT_KEYDOWN: cef_key_event_type_t = cef_key_event_type_t::CEF_KEY_EVENT_KEYDOWN;
+}
+impl cef_key_event_type_t {
+    pub const KEYEVENT_KEYUP: cef_key_event_type_t = cef_key_event_type_t::CEF_KEY_EVENT_KEYUP;
+}
+impl cef_key_event_type_t {
+    pub const KEYEVENT_CHAR: cef_key_event_type_t = cef_key_event_type_t::CEF_KEY_EVENT_CHAR;
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Key event types.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_key_event_type_t {
+    #[doc = "\n Notification that a key transitioned from \"up\" to \"down\".\n"]
+    CEF_KEY_EVENT_RAWKEYDOWN = 0,
+    #[doc = "\n Notification that a key was pressed. This does not necessarily correspond\n to a character depending on the key and language. Use CEF_KEY_EVENT_CHAR\n for character input.\n"]
+    CEF_KEY_EVENT_KEYDOWN = 1,
+    #[doc = "\n Notification that a key was released.\n"]
+    CEF_KEY_EVENT_KEYUP = 2,
+    #[doc = "\n Notification that a character was typed. Use this for text input. Key\n down events may generate 0, 1, or more than one character event depending\n on the key, locale, and operating system.\n"]
+    CEF_KEY_EVENT_CHAR = 3,
+}
+impl cef_mouse_button_type_t {
+    pub const MBT_LEFT: cef_mouse_button_type_t = cef_mouse_button_type_t::CEF_MOUSE_BUTTON_LEFT;
+}
+impl cef_mouse_button_type_t {
+    pub const MBT_MIDDLE: cef_mouse_button_type_t =
+        cef_mouse_button_type_t::CEF_MOUSE_BUTTON_MIDDLE;
+}
+impl cef_mouse_button_type_t {
+    pub const MBT_RIGHT: cef_mouse_button_type_t = cef_mouse_button_type_t::CEF_MOUSE_BUTTON_RIGHT;
+}
+#[repr(i32)]
+#[non_exhaustive]
+#[doc = "\n Changed button for down/up, or a held button for movement.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_mouse_button_type_t {
+    CEF_MOUSE_BUTTON_NONE = -1,
+    CEF_MOUSE_BUTTON_LEFT = 0,
+    CEF_MOUSE_BUTTON_MIDDLE = 1,
+    CEF_MOUSE_BUTTON_RIGHT = 2,
+    CEF_MOUSE_BUTTON_BACK = 3,
+    CEF_MOUSE_BUTTON_FORWARD = 4,
+    CEF_MOUSE_BUTTON_ERASER = 5,
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n The device type that caused the event.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_pointer_type_t {
+    CEF_POINTER_TYPE_TOUCH = 0,
+    CEF_POINTER_TYPE_MOUSE = 1,
+    CEF_POINTER_TYPE_PEN = 2,
+    CEF_POINTER_TYPE_ERASER = 3,
+    CEF_POINTER_TYPE_UNKNOWN = 4,
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Mouse event types. Wheel input is a separate event family.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_mouse_input_event_type_t {
+    CEF_MOUSE_EVENT_DOWN = 0,
+    CEF_MOUSE_EVENT_UP = 1,
+    CEF_MOUSE_EVENT_MOVE = 2,
+    CEF_MOUSE_EVENT_ENTER = 3,
+    CEF_MOUSE_EVENT_LEAVE = 4,
+    CEF_MOUSE_EVENT_CONTEXT_MENU = 5,
+}
+#[doc = "\n Portable mouse snapshot. Positions are floating point DIPs relative to the\n target widget and screen, respectively. Values retain Blink semantics.\n Event names in member descriptions refer to CEF_MOUSE_EVENT_* values.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_mouse_input_event_t {
+    #[doc = "\n Size of this structure. Initialize to sizeof(cef_mouse_input_event_t).\n"]
+    pub size: usize,
+    #[doc = "\n Mouse event type. See the CEF_MOUSE_EVENT_* constants.\n"]
+    pub type_: cef_mouse_input_event_type_t,
+    #[doc = "\n Combination of cef_event_flags_t CEF_EVENTFLAG_* values for keyboard\n modifiers, lock state, held mouse buttons, and event-source attributes.\n Held-button flags describe the state after a down/up transition; |button|\n identifies the button that changed. Precision-scrolling and\n scroll-by-page flags are not valid for mouse input.\n"]
+    pub modifiers: u32,
+    #[doc = "\n Monotonic microseconds in this process. Zero means use the send time.\n Negative values are invalid. This is a process-local monotonic timestamp,\n not a wall-clock time.\n"]
+    pub timestamp: i64,
+    #[doc = "\n Horizontal position in DIPs. When sending, relative to the left edge of\n the browser view; in callbacks, relative to the receiving widget after\n input routing.\n"]
+    pub x: f32,
+    #[doc = "\n Vertical position in DIPs. When sending, relative to the top edge of the\n browser view; in callbacks, relative to the receiving widget after input\n routing.\n"]
+    pub y: f32,
+    #[doc = "\n Horizontal screen position in DIPs, relative to the desktop origin.\n"]
+    pub screen_x: f32,
+    #[doc = "\n Vertical screen position in DIPs, relative to the desktop origin.\n"]
+    pub screen_y: f32,
+    #[doc = "\n Changed button for DOWN/UP events, or a held button for movement events.\n Use CEF_MOUSE_BUTTON_NONE when no button applies. If several buttons are\n held, this field identifies one of them; |modifiers| contains the\n complete held-button state.\n"]
+    pub button: cef_mouse_button_type_t,
+    #[doc = "\n Number of consecutive clicks associated with the event: 1 for a single\n click, 2 for a double click, and so on. Must be nonnegative. Use zero for\n events without a click count.\n"]
+    pub click_count: i32,
+    #[doc = "\n Device classification of the pointer, such as CEF_POINTER_TYPE_MOUSE or\n CEF_POINTER_TYPE_PEN. Use CEF_POINTER_TYPE_UNKNOWN when unavailable.\n"]
+    pub pointer_type: cef_pointer_type_t,
+    #[doc = "\n Identifier of the pointer that produced the event. Preserve it for\n related events from the same pointer. Blink uses INT32_MAX for the\n ordinary mouse pointer.\n"]
+    pub pointer_id: i32,
+    #[doc = "\n Normalized contact pressure in [0,1], or NaN if unsupported by the\n device. Zero represents no pressure and one represents maximum pressure.\n"]
+    pub pressure: f32,
+    #[doc = "\n Stylus tilt from the surface normal in the X-Z plane, in degrees in\n [-90,90]. Positive values tilt to the right. Use zero when unsupported.\n"]
+    pub tilt_x: f64,
+    #[doc = "\n Stylus tilt from the surface normal in the Y-Z plane, in degrees in\n [-90,90]. Positive values tilt towards the user. Use zero when\n unsupported.\n"]
+    pub tilt_y: f64,
+    #[doc = "\n Normalized barrel pressure in [-1,1]. Zero is the neutral position and is\n also used when the device does not support this attribute.\n"]
+    pub tangential_pressure: f32,
+    #[doc = "\n Clockwise stylus rotation around its major axis, in degrees in [0,359].\n Use zero when unsupported.\n"]
+    pub twist: i32,
+    #[doc = "\n Horizontal movement reported by the input source, preserved without\n conversion. Raw OS movement uses device units when\n |is_raw_movement_event| is 1. With that flag set to 0, Blink may derive\n DOM movement from position changes instead.\n"]
+    pub movement_x: i32,
+    #[doc = "\n Vertical movement reported by the input source. Units and interpretation\n follow |movement_x| and |is_raw_movement_event|.\n"]
+    pub movement_y: i32,
+    #[doc = "\n Set to 1 when |movement_x| and |movement_y| contain raw, unadjusted OS\n movement, or 0 otherwise. Raw movement is independent of the DIP\n positions in this structure.\n"]
+    pub is_raw_movement_event: i32,
+    #[doc = "\n Identifier of the physical pen device on platforms that supply one. Use\n -1 when unavailable. This is separate from |pointer_id|, which identifies\n the pointer in the event stream.\n"]
+    pub device_id: i32,
+    #[doc = "\n Source of a CONTEXT_MENU event, using Chromium MenuSourceType values: 0\n none, 1 mouse, 2 keyboard, 3 touch, 4 touch edit menu, 5 long press, 6\n long tap, 7 touch handle, 8 stylus, 9 adjust selection, 10 adjust\n selection reset. Use zero for other event types.\n"]
+    pub menu_source_type: i32,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_mouse_input_event_t"]
+        [::std::mem::size_of::<_cef_mouse_input_event_t>() - 112usize];
+    ["Alignment of _cef_mouse_input_event_t"]
+        [::std::mem::align_of::<_cef_mouse_input_event_t>() - 8usize];
+    ["Offset of field: _cef_mouse_input_event_t::size"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, size) - 0usize];
+    ["Offset of field: _cef_mouse_input_event_t::type_"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, type_) - 8usize];
+    ["Offset of field: _cef_mouse_input_event_t::modifiers"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, modifiers) - 12usize];
+    ["Offset of field: _cef_mouse_input_event_t::timestamp"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, timestamp) - 16usize];
+    ["Offset of field: _cef_mouse_input_event_t::x"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, x) - 24usize];
+    ["Offset of field: _cef_mouse_input_event_t::y"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, y) - 28usize];
+    ["Offset of field: _cef_mouse_input_event_t::screen_x"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, screen_x) - 32usize];
+    ["Offset of field: _cef_mouse_input_event_t::screen_y"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, screen_y) - 36usize];
+    ["Offset of field: _cef_mouse_input_event_t::button"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, button) - 40usize];
+    ["Offset of field: _cef_mouse_input_event_t::click_count"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, click_count) - 44usize];
+    ["Offset of field: _cef_mouse_input_event_t::pointer_type"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, pointer_type) - 48usize];
+    ["Offset of field: _cef_mouse_input_event_t::pointer_id"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, pointer_id) - 52usize];
+    ["Offset of field: _cef_mouse_input_event_t::pressure"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, pressure) - 56usize];
+    ["Offset of field: _cef_mouse_input_event_t::tilt_x"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, tilt_x) - 64usize];
+    ["Offset of field: _cef_mouse_input_event_t::tilt_y"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, tilt_y) - 72usize];
+    ["Offset of field: _cef_mouse_input_event_t::tangential_pressure"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, tangential_pressure) - 80usize];
+    ["Offset of field: _cef_mouse_input_event_t::twist"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, twist) - 84usize];
+    ["Offset of field: _cef_mouse_input_event_t::movement_x"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, movement_x) - 88usize];
+    ["Offset of field: _cef_mouse_input_event_t::movement_y"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, movement_y) - 92usize];
+    ["Offset of field: _cef_mouse_input_event_t::is_raw_movement_event"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, is_raw_movement_event) - 96usize];
+    ["Offset of field: _cef_mouse_input_event_t::device_id"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, device_id) - 100usize];
+    ["Offset of field: _cef_mouse_input_event_t::menu_source_type"]
+        [::std::mem::offset_of!(_cef_mouse_input_event_t, menu_source_type) - 104usize];
+};
+#[doc = "\n Portable mouse snapshot. Positions are floating point DIPs relative to the\n target widget and screen, respectively. Values retain Blink semantics.\n Event names in member descriptions refer to CEF_MOUSE_EVENT_* values.\n"]
+pub type cef_mouse_input_event_t = _cef_mouse_input_event_t;
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Gesture event types, including distinct show-press and short-press events.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_gesture_input_event_type_t {
+    CEF_GESTURE_EVENT_SCROLL_BEGIN = 0,
+    CEF_GESTURE_EVENT_SCROLL_END = 1,
+    CEF_GESTURE_EVENT_SCROLL_UPDATE = 2,
+    CEF_GESTURE_EVENT_FLING_START = 3,
+    CEF_GESTURE_EVENT_FLING_CANCEL = 4,
+    CEF_GESTURE_EVENT_PINCH_BEGIN = 5,
+    CEF_GESTURE_EVENT_PINCH_END = 6,
+    CEF_GESTURE_EVENT_PINCH_UPDATE = 7,
+    CEF_GESTURE_EVENT_BEGIN = 8,
+    CEF_GESTURE_EVENT_TAP_DOWN = 9,
+    CEF_GESTURE_EVENT_SHOW_PRESS = 10,
+    CEF_GESTURE_EVENT_TAP = 11,
+    CEF_GESTURE_EVENT_TAP_CANCEL = 12,
+    CEF_GESTURE_EVENT_SHORT_PRESS = 13,
+    CEF_GESTURE_EVENT_LONG_PRESS = 14,
+    CEF_GESTURE_EVENT_LONG_TAP = 15,
+    CEF_GESTURE_EVENT_TWO_FINGER_TAP = 16,
+    CEF_GESTURE_EVENT_TAP_UNCONFIRMED = 17,
+    CEF_GESTURE_EVENT_DOUBLE_TAP = 18,
+    CEF_GESTURE_EVENT_END = 19,
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Source device for a gesture.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_gesture_device_t {
+    CEF_GESTURE_DEVICE_UNINITIALIZED = 0,
+    CEF_GESTURE_DEVICE_TOUCHPAD = 1,
+    CEF_GESTURE_DEVICE_TOUCHSCREEN = 2,
+    CEF_GESTURE_DEVICE_SYNTHETIC_AUTOSCROLL = 3,
+    CEF_GESTURE_DEVICE_SCROLLBAR = 4,
+}
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Gesture scrolling units, matching Chromium ScrollGranularity.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_gesture_scroll_units_t {
+    CEF_GESTURE_SCROLL_PRECISE_PIXEL = 0,
+    CEF_GESTURE_SCROLL_PIXEL = 1,
+    CEF_GESTURE_SCROLL_LINE = 2,
+    CEF_GESTURE_SCROLL_PAGE = 3,
+    CEF_GESTURE_SCROLL_DOCUMENT = 4,
+}
+#[doc = "\n Portable gesture snapshot. Only the fields documented for |type| apply;\n initialize other subtype fields to zero. Positions are widget/screen DIPs.\n Exposed values retain their Blink representation and semantics.\n Event names in member descriptions refer to CEF_GESTURE_EVENT_* values.\n All floating-point members must be finite. Boolean members accept 0 or 1.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_gesture_input_event_t {
+    #[doc = "\n Size of this structure. Initialize to sizeof(cef_gesture_input_event_t).\n"]
+    pub size: usize,
+    #[doc = "\n Gesture event type. See the CEF_GESTURE_EVENT_* constants. Determines\n which subtype-specific members apply.\n"]
+    pub type_: cef_gesture_input_event_type_t,
+    #[doc = "\n Combination of cef_event_flags_t CEF_EVENTFLAG_* values for keyboard\n modifiers, lock state, held mouse buttons, and event-source attributes.\n Precision-scrolling and scroll-by-page flags are not valid for gesture\n input; specify scrolling units with |delta_units|.\n"]
+    pub modifiers: u32,
+    #[doc = "\n Monotonic microseconds in this process. Zero means use the send time.\n Negative values are invalid. This is a process-local monotonic timestamp,\n not a wall-clock time.\n"]
+    pub timestamp: i64,
+    #[doc = "\n Horizontal position in DIPs. When sending, relative to the left edge of\n the browser view; in callbacks, relative to the receiving widget after\n input routing.\n"]
+    pub x: f32,
+    #[doc = "\n Vertical position in DIPs. When sending, relative to the top edge of the\n browser view; in callbacks, relative to the receiving widget after input\n routing.\n"]
+    pub y: f32,
+    #[doc = "\n Horizontal screen position in DIPs, relative to the desktop origin.\n"]
+    pub screen_x: f32,
+    #[doc = "\n Vertical screen position in DIPs, relative to the desktop origin.\n"]
+    pub screen_y: f32,
+    #[doc = "\n Device or scrolling source that generated the gesture. Sending requires\n an initialized source, such as CEF_GESTURE_DEVICE_TOUCHPAD or\n CEF_GESTURE_DEVICE_TOUCHSCREEN.\n"]
+    pub source_device: cef_gesture_device_t,
+    #[doc = "\n Device classification of the first touch point in the gesture sequence.\n Use CEF_POINTER_TYPE_UNKNOWN when the initiating pointer type is\n unavailable.\n"]
+    pub primary_pointer_type: cef_pointer_type_t,
+    #[doc = "\n Correlation ID of the first touch event in the gesture sequence.\n Identifies the initiating touch event independently of\n |unique_touch_event_id|. Use zero when there is no associated touch\n event.\n"]
+    pub primary_unique_touch_event_id: u32,
+    #[doc = "\n For touchscreen gestures, correlation ID of the touch event that released\n this gesture from Chromium's touch-disposition filter. Zero is used when\n the gesture was not released through a touch event, including synthesized\n gestures, pinches, and gestures from other source devices.\n"]
+    pub unique_touch_event_id: u32,
+    #[doc = "\n Set to 1 if the source touch event was marked to block subsequent input,\n or 0 otherwise. Describes source touch dispatch policy independently of\n whether the gesture is consumed.\n"]
+    pub is_source_touch_event_set_blocking: i32,
+    #[doc = "\n Tap count for TAP, TAP_UNCONFIRMED, and DOUBLE_TAP, or tap-down count for\n TAP_DOWN. Must be nonnegative. Set to zero for other event types.\n"]
+    pub tap_count: i32,
+    #[doc = "\n Nonnegative horizontal extent of the contact area in DIPs. Applies to\n TAP, TAP_UNCONFIRMED, DOUBLE_TAP, TAP_DOWN, SHOW_PRESS, SHORT_PRESS,\n LONG_PRESS, and LONG_TAP. For TWO_FINGER_TAP, describes the first\n finger's contact area. Set to zero for other event types.\n"]
+    pub width: f32,
+    #[doc = "\n Nonnegative vertical extent of the contact area in DIPs. The event types\n and contact selection are the same as for |width|.\n"]
+    pub height: f32,
+    #[doc = "\n Horizontal scroll amount in |delta_units|. For SCROLL_BEGIN, the initial\n movement hint; for SCROLL_UPDATE, the scroll delta; for SCROLL_END, the\n latency-compensated delta not already sent as updates. Positive values\n scroll left. Set to zero for other event types.\n"]
+    pub delta_x: f32,
+    #[doc = "\n Vertical scroll amount in |delta_units|, with the same subtype meanings\n as |delta_x|. Positive values scroll up. Set to zero for other event\n types.\n"]
+    pub delta_y: f32,
+    #[doc = "\n Horizontal SCROLL_UPDATE delta before axis locking or snapping, in\n |delta_units| and with the same sign convention as |delta_x|. Set to zero\n for other event types.\n"]
+    pub delta_x_unconstrained: f32,
+    #[doc = "\n Vertical SCROLL_UPDATE delta before axis locking or snapping, in\n |delta_units| and with the same sign convention as |delta_y|. Set to zero\n for other event types.\n"]
+    pub delta_y_unconstrained: f32,
+    #[doc = "\n Granularity of scroll hints or deltas for SCROLL_BEGIN, SCROLL_UPDATE,\n and SCROLL_END, including unconstrained update deltas. Zero selects\n CEF_GESTURE_SCROLL_PRECISE_PIXEL. Set to zero for other event types.\n"]
+    pub delta_units: cef_gesture_scroll_units_t,
+    #[doc = "\n Momentum phase for SCROLL_BEGIN, SCROLL_UPDATE, and SCROLL_END: 0\n unknown, 1 non-momentum, 2 momentum. Touchscreen scrolling uses zero and\n represents flinging with FLING_START. Set to zero for other event types.\n"]
+    pub inertial_phase: i32,
+    #[doc = "\n Number of pointers down at SCROLL_BEGIN. Must be nonnegative. Set to zero\n for other event types.\n"]
+    pub pointer_count: i32,
+    #[doc = "\n Relative scale factor for PINCH_UPDATE. Must be positive: 1 leaves the\n scale unchanged, values greater than 1 zoom in, and values less than 1\n zoom out. Set to zero for other event types.\n"]
+    pub scale: f32,
+    #[doc = "\n Initial horizontal fling velocity in pixels per second for FLING_START.\n Set to zero for other event types.\n"]
+    pub velocity_x: f32,
+    #[doc = "\n Initial vertical fling velocity in pixels per second for FLING_START. Set\n to zero for other event types.\n"]
+    pub velocity_y: f32,
+    #[doc = "\n Set to 1 to target the viewport, or 0 to use normal gesture targeting.\n Applies to SCROLL_BEGIN, FLING_START, and FLING_CANCEL. Scroll-begin and\n fling-start viewport targeting skip the normal hit test. Set to zero for\n other event types.\n"]
+    pub target_viewport: i32,
+    #[doc = "\n For FLING_CANCEL, set to 1 to exclude this cancellation from fling\n boosting, or 0 for normal processing. Fling boosting combines successive\n flings into a continuation. Set to zero for other event types.\n"]
+    pub prevent_boosting: i32,
+    #[doc = "\n For touchpad PINCH_BEGIN, PINCH_UPDATE, PINCH_END, and DOUBLE_TAP, set to\n 1 to offer the gesture as a wheel event first, or 0 to dispatch the\n gesture directly. Chromium may clear this flag and resubmit the gesture\n after the wheel acknowledgment. Set to zero for other devices and event\n types.\n"]
+    pub needs_wheel_event: i32,
+    #[doc = "\n For touchpad PINCH_UPDATE, set to 1 to prevent page-scale changes while\n preserving wheel handling requested by |needs_wheel_event|, or 0 for\n normal zooming. Set to zero for other devices and event types.\n"]
+    pub zoom_disabled: i32,
+    #[doc = "\n For SCROLL_BEGIN, set to 1 when generated from a mouse wheel or\n scrollbar. For SCROLL_END, set to 1 when generated from a wheel event\n with a synthetic phase. Use zero otherwise.\n"]
+    pub synthetic: i32,
+    #[doc = "\n For SCROLL_BEGIN, set to 1 to use the entire scroll sequence for cursor\n control instead of scrolling, or 0 for normal scrolling. Set to zero for\n other event types.\n"]
+    pub cursor_control: i32,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_gesture_input_event_t"]
+        [::std::mem::size_of::<_cef_gesture_input_event_t>() - 136usize];
+    ["Alignment of _cef_gesture_input_event_t"]
+        [::std::mem::align_of::<_cef_gesture_input_event_t>() - 8usize];
+    ["Offset of field: _cef_gesture_input_event_t::size"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, size) - 0usize];
+    ["Offset of field: _cef_gesture_input_event_t::type_"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, type_) - 8usize];
+    ["Offset of field: _cef_gesture_input_event_t::modifiers"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, modifiers) - 12usize];
+    ["Offset of field: _cef_gesture_input_event_t::timestamp"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, timestamp) - 16usize];
+    ["Offset of field: _cef_gesture_input_event_t::x"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, x) - 24usize];
+    ["Offset of field: _cef_gesture_input_event_t::y"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, y) - 28usize];
+    ["Offset of field: _cef_gesture_input_event_t::screen_x"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, screen_x) - 32usize];
+    ["Offset of field: _cef_gesture_input_event_t::screen_y"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, screen_y) - 36usize];
+    ["Offset of field: _cef_gesture_input_event_t::source_device"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, source_device) - 40usize];
+    ["Offset of field: _cef_gesture_input_event_t::primary_pointer_type"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, primary_pointer_type) - 44usize];
+    ["Offset of field: _cef_gesture_input_event_t::primary_unique_touch_event_id"][::std::mem::offset_of!(
+        _cef_gesture_input_event_t,
+        primary_unique_touch_event_id
+    ) - 48usize];
+    ["Offset of field: _cef_gesture_input_event_t::unique_touch_event_id"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, unique_touch_event_id) - 52usize];
+    ["Offset of field: _cef_gesture_input_event_t::is_source_touch_event_set_blocking"][::std::mem::offset_of!(
+        _cef_gesture_input_event_t,
+        is_source_touch_event_set_blocking
+    )
+        - 56usize];
+    ["Offset of field: _cef_gesture_input_event_t::tap_count"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, tap_count) - 60usize];
+    ["Offset of field: _cef_gesture_input_event_t::width"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, width) - 64usize];
+    ["Offset of field: _cef_gesture_input_event_t::height"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, height) - 68usize];
+    ["Offset of field: _cef_gesture_input_event_t::delta_x"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, delta_x) - 72usize];
+    ["Offset of field: _cef_gesture_input_event_t::delta_y"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, delta_y) - 76usize];
+    ["Offset of field: _cef_gesture_input_event_t::delta_x_unconstrained"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, delta_x_unconstrained) - 80usize];
+    ["Offset of field: _cef_gesture_input_event_t::delta_y_unconstrained"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, delta_y_unconstrained) - 84usize];
+    ["Offset of field: _cef_gesture_input_event_t::delta_units"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, delta_units) - 88usize];
+    ["Offset of field: _cef_gesture_input_event_t::inertial_phase"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, inertial_phase) - 92usize];
+    ["Offset of field: _cef_gesture_input_event_t::pointer_count"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, pointer_count) - 96usize];
+    ["Offset of field: _cef_gesture_input_event_t::scale"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, scale) - 100usize];
+    ["Offset of field: _cef_gesture_input_event_t::velocity_x"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, velocity_x) - 104usize];
+    ["Offset of field: _cef_gesture_input_event_t::velocity_y"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, velocity_y) - 108usize];
+    ["Offset of field: _cef_gesture_input_event_t::target_viewport"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, target_viewport) - 112usize];
+    ["Offset of field: _cef_gesture_input_event_t::prevent_boosting"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, prevent_boosting) - 116usize];
+    ["Offset of field: _cef_gesture_input_event_t::needs_wheel_event"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, needs_wheel_event) - 120usize];
+    ["Offset of field: _cef_gesture_input_event_t::zoom_disabled"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, zoom_disabled) - 124usize];
+    ["Offset of field: _cef_gesture_input_event_t::synthetic"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, synthetic) - 128usize];
+    ["Offset of field: _cef_gesture_input_event_t::cursor_control"]
+        [::std::mem::offset_of!(_cef_gesture_input_event_t, cursor_control) - 132usize];
+};
+#[doc = "\n Portable gesture snapshot. Only the fields documented for |type| apply;\n initialize other subtype fields to zero. Positions are widget/screen DIPs.\n Exposed values retain their Blink representation and semantics.\n Event names in member descriptions refer to CEF_GESTURE_EVENT_* values.\n All floating-point members must be finite. Boolean members accept 0 or 1.\n"]
+pub type cef_gesture_input_event_t = _cef_gesture_input_event_t;
+#[doc = "\n Portable keyboard snapshot. Identity and text are resolved by the sender;\n sending does not look up the receiving keyboard layout. DOM code/key use\n Chromium's USB-based DomCode and encoded DomKey values, respectively.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_keyboard_input_event_t {
+    #[doc = "\n Size of this structure. Initialize to sizeof(cef_keyboard_input_event_t).\n"]
+    pub size: usize,
+    #[doc = "\n Keyboard event type. See the CEF_KEY_EVENT_* constants.\n"]
+    pub type_: cef_key_event_type_t,
+    #[doc = "\n Combination of cef_event_flags_t CEF_EVENTFLAG_* values for Shift,\n Control, Alt, Command, AltGr, Caps Lock, Num Lock, keypad/left/right\n location, repeat, and held left/middle/right mouse buttons.\n CEF_EVENTFLAG_PRECISION_SCROLLING_DELTA and CEF_EVENTFLAG_SCROLL_BY_PAGE\n are not valid keyboard modifiers. Other flags outside this keyboard\n subset are also invalid when sending.\n"]
+    pub modifiers: u32,
+    #[doc = "\n Monotonic microseconds in this process. Zero means use the send time.\n Negative values are invalid. This is a process-local monotonic timestamp,\n not a wall-clock time.\n"]
+    pub timestamp: i64,
+    #[doc = "\n Physical key identity in Chromium's USB-based DomCode encoding. Use\n CEF_DOM_CODE_* values, or zero if unknown. Identifies the key's physical\n position independently of the active keyboard layout.\n"]
+    pub dom_code: u32,
+    #[doc = "\n Logical key meaning in Chromium's encoded DomKey representation. Use\n CEF_DOM_KEY_* named values, or encoded Unicode/dead-key values as defined\n by cef_dom_key_t. Zero indicates no known logical key value.\n"]
+    pub dom_key: u32,
+    #[doc = "\n Windows-equivalent virtual-key code used by Chromium on every platform,\n or zero if unknown. Modifier-key location is conveyed by |modifiers|.\n CefWindowsKeyCodeFromDomCodeAndKey can derive this value from portable\n key identity.\n"]
+    pub windows_key_code: ::std::os::raw::c_int,
+    #[doc = "\n Set to 1 for Chromium's system-key classification, or 0 otherwise. Native\n Windows conversion preserves the distinction between ordinary and system\n key messages; other platforms normally use zero.\n"]
+    pub is_system_key: ::std::os::raw::c_int,
+    #[doc = "\n Text generated by this event. Blink-compatible UTF-16 buffers. Each\n buffer must contain a zero terminator within its four units, allowing at\n most three units of text. Preserve all four units, including any after\n the terminator. Windows CHAR messages may each contain one surrogate\n unit; conversion does not buffer across messages. Text in RAWKEYDOWN is\n metadata; character insertion requires a separate CHAR event.\n"]
+    pub text: [char16_t; 4usize],
+    #[doc = "\n Text with modifiers other than Shift removed, following Blink's native\n conversion semantics. Preserve this source buffer when replacing |text|\n with insertion text; do not copy modified insertion text into this field.\n Uses the same UTF-16 buffer format and termination requirements as\n |text|.\n"]
+    pub unmodified_text: [char16_t; 4usize],
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_keyboard_input_event_t"]
+        [::std::mem::size_of::<_cef_keyboard_input_event_t>() - 56usize];
+    ["Alignment of _cef_keyboard_input_event_t"]
+        [::std::mem::align_of::<_cef_keyboard_input_event_t>() - 8usize];
+    ["Offset of field: _cef_keyboard_input_event_t::size"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, size) - 0usize];
+    ["Offset of field: _cef_keyboard_input_event_t::type_"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, type_) - 8usize];
+    ["Offset of field: _cef_keyboard_input_event_t::modifiers"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, modifiers) - 12usize];
+    ["Offset of field: _cef_keyboard_input_event_t::timestamp"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, timestamp) - 16usize];
+    ["Offset of field: _cef_keyboard_input_event_t::dom_code"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, dom_code) - 24usize];
+    ["Offset of field: _cef_keyboard_input_event_t::dom_key"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, dom_key) - 28usize];
+    ["Offset of field: _cef_keyboard_input_event_t::windows_key_code"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, windows_key_code) - 32usize];
+    ["Offset of field: _cef_keyboard_input_event_t::is_system_key"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, is_system_key) - 36usize];
+    ["Offset of field: _cef_keyboard_input_event_t::text"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, text) - 40usize];
+    ["Offset of field: _cef_keyboard_input_event_t::unmodified_text"]
+        [::std::mem::offset_of!(_cef_keyboard_input_event_t, unmodified_text) - 48usize];
+};
+#[doc = "\n Portable keyboard snapshot. Identity and text are resolved by the sender;\n sending does not look up the receiving keyboard layout. DOM code/key use\n Chromium's USB-based DomCode and encoded DomKey values, respectively.\n"]
+pub type cef_keyboard_input_event_t = _cef_keyboard_input_event_t;
+#[doc = "\n Callback-only input information supplied by CEF. The native handle may be\n null or refer to a synthesized event for injected input. It is borrowed for\n the duration of the callback and must not be retained.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_input_event_context_t {
+    pub size: usize,
+    pub focus_on_editable_field: ::std::os::raw::c_int,
+    pub os_event: cef_event_handle_t,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_input_event_context_t"]
+        [::std::mem::size_of::<_cef_input_event_context_t>() - 24usize];
+    ["Alignment of _cef_input_event_context_t"]
+        [::std::mem::align_of::<_cef_input_event_context_t>() - 8usize];
+    ["Offset of field: _cef_input_event_context_t::size"]
+        [::std::mem::offset_of!(_cef_input_event_context_t, size) - 0usize];
+    ["Offset of field: _cef_input_event_context_t::focus_on_editable_field"]
+        [::std::mem::offset_of!(_cef_input_event_context_t, focus_on_editable_field) - 8usize];
+    ["Offset of field: _cef_input_event_context_t::os_event"]
+        [::std::mem::offset_of!(_cef_input_event_context_t, os_event) - 16usize];
+};
+#[doc = "\n Callback-only input information supplied by CEF. The native handle may be\n null or refer to a synthesized event for injected input. It is borrowed for\n the duration of the callback and must not be retained.\n"]
+pub type cef_input_event_context_t = _cef_input_event_context_t;
+#[repr(u32)]
+#[non_exhaustive]
+#[doc = "\n Scroll sequence phases. Values are flags and may be combined when the\n native input source reports simultaneous transitions.\n"]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum cef_wheel_event_phase_t {
+    CEF_WHEEL_PHASE_NONE = 0,
+    CEF_WHEEL_PHASE_BEGAN = 1,
+    CEF_WHEEL_PHASE_STATIONARY = 2,
+    CEF_WHEEL_PHASE_CHANGED = 4,
+    CEF_WHEEL_PHASE_ENDED = 8,
+    CEF_WHEEL_PHASE_CANCELLED = 16,
+    CEF_WHEEL_PHASE_MAY_BEGIN = 32,
+    CEF_WHEEL_PHASE_BLOCKED = 64,
+}
+#[doc = "\n Portable wheel snapshot for mouse wheels and trackpad scrolling. Positions\n are in DIPs. Deltas and ticks are positive for scrolling up or left,\n opposite to DOM WheelEvent deltas. Initialize unused fields to zero.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_wheel_input_event_t {
+    #[doc = "\n Size of this structure. Initialize to sizeof(cef_wheel_input_event_t).\n"]
+    pub size: usize,
+    #[doc = "\n Combination of cef_event_flags_t CEF_EVENTFLAG_* keyboard modifiers, lock\n state, held mouse buttons and event-source attributes. Specify precision\n and page scrolling with |delta_units|, not modifier flags.\n"]
+    pub modifiers: u32,
+    #[doc = "\n Monotonic microseconds in this process. Zero uses the dispatch time.\n Negative values are invalid. This is not a wall-clock timestamp.\n"]
+    pub timestamp: i64,
+    #[doc = "\n Horizontal position in DIPs relative to the left edge of the browser view.\n"]
+    pub x: f32,
+    #[doc = "\n Vertical position in DIPs relative to the top edge of the browser view.\n"]
+    pub y: f32,
+    #[doc = "\n Horizontal screen position in DIPs relative to the desktop origin.\n"]
+    pub screen_x: f32,
+    #[doc = "\n Vertical screen position in DIPs relative to the desktop origin.\n"]
+    pub screen_y: f32,
+    #[doc = "\n Horizontal scroll amount in |delta_units|. Preserve fractional values for\n high-resolution wheels and trackpads.\n"]
+    pub delta_x: f32,
+    #[doc = "\n Vertical scroll amount in |delta_units|.\n"]
+    pub delta_y: f32,
+    #[doc = "\n Horizontal wheel rotation in ticks, independent of |delta_x|. A typical\n wheel detent is one tick. Trackpads may report fractional ticks.\n"]
+    pub wheel_ticks_x: f32,
+    #[doc = "\n Vertical wheel rotation in ticks, independent of |delta_y|.\n"]
+    pub wheel_ticks_y: f32,
+    #[doc = "\n Scroll units, sharing the gesture granularity constants. Only\n CEF_GESTURE_SCROLL_PRECISE_PIXEL, CEF_GESTURE_SCROLL_PIXEL and\n CEF_GESTURE_SCROLL_PAGE are supported. Zero selects precise pixels.\n"]
+    pub delta_units: cef_gesture_scroll_units_t,
+    #[doc = "\n Phase of direct scrolling. Use CEF_WHEEL_PHASE_NONE for a discrete mouse\n wheel or when phase information is unavailable. BLOCKED is not valid.\n"]
+    pub phase: cef_wheel_event_phase_t,
+    #[doc = "\n Phase of inertial scrolling after contact ends. BLOCKED indicates that\n momentum will not follow. Use NONE when unavailable. Send coherent\n begin/update/end transitions when providing phase information.\n"]
+    pub momentum_phase: cef_wheel_event_phase_t,
+    #[doc = "\n Axis constraint: 0 for free scrolling, 1 for horizontal, 2 for vertical.\n"]
+    pub rails_mode: i32,
+    #[doc = "\n Horizontal acceleration ratio applied by the input source. Positive\n values are preserved; zero means unspecified and uses a ratio of one.\n"]
+    pub acceleration_ratio_x: f32,
+    #[doc = "\n Vertical acceleration ratio. Same semantics as |acceleration_ratio_x|.\n"]
+    pub acceleration_ratio_y: f32,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_wheel_input_event_t"]
+        [::std::mem::size_of::<_cef_wheel_input_event_t>() - 80usize];
+    ["Alignment of _cef_wheel_input_event_t"]
+        [::std::mem::align_of::<_cef_wheel_input_event_t>() - 8usize];
+    ["Offset of field: _cef_wheel_input_event_t::size"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, size) - 0usize];
+    ["Offset of field: _cef_wheel_input_event_t::modifiers"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, modifiers) - 8usize];
+    ["Offset of field: _cef_wheel_input_event_t::timestamp"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, timestamp) - 16usize];
+    ["Offset of field: _cef_wheel_input_event_t::x"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, x) - 24usize];
+    ["Offset of field: _cef_wheel_input_event_t::y"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, y) - 28usize];
+    ["Offset of field: _cef_wheel_input_event_t::screen_x"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, screen_x) - 32usize];
+    ["Offset of field: _cef_wheel_input_event_t::screen_y"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, screen_y) - 36usize];
+    ["Offset of field: _cef_wheel_input_event_t::delta_x"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, delta_x) - 40usize];
+    ["Offset of field: _cef_wheel_input_event_t::delta_y"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, delta_y) - 44usize];
+    ["Offset of field: _cef_wheel_input_event_t::wheel_ticks_x"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, wheel_ticks_x) - 48usize];
+    ["Offset of field: _cef_wheel_input_event_t::wheel_ticks_y"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, wheel_ticks_y) - 52usize];
+    ["Offset of field: _cef_wheel_input_event_t::delta_units"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, delta_units) - 56usize];
+    ["Offset of field: _cef_wheel_input_event_t::phase"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, phase) - 60usize];
+    ["Offset of field: _cef_wheel_input_event_t::momentum_phase"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, momentum_phase) - 64usize];
+    ["Offset of field: _cef_wheel_input_event_t::rails_mode"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, rails_mode) - 68usize];
+    ["Offset of field: _cef_wheel_input_event_t::acceleration_ratio_x"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, acceleration_ratio_x) - 72usize];
+    ["Offset of field: _cef_wheel_input_event_t::acceleration_ratio_y"]
+        [::std::mem::offset_of!(_cef_wheel_input_event_t, acceleration_ratio_y) - 76usize];
+};
+#[doc = "\n Portable wheel snapshot for mouse wheels and trackpad scrolling. Positions\n are in DIPs. Deltas and ticks are positive for scrolling up or left,\n opposite to DOM WheelEvent deltas. Initialize unused fields to zero.\n"]
+pub type cef_wheel_input_event_t = _cef_wheel_input_event_t;
 pub type cef_color_t = u32;
 impl cef_log_severity_t {
     pub const LOGSEVERITY_DEBUG: cef_log_severity_t = cef_log_severity_t::LOGSEVERITY_VERBOSE;
@@ -17384,9 +18598,9 @@ pub struct _cef_settings_t {
     pub framework_dir_path: cef_string_t,
     #[doc = "\n The path to the main bundle on macOS. If this value is empty then it\n defaults to the top-level app bundle. If this value is non-empty then it\n must be an absolute path. Also configurable using the \"main-bundle-path\"\n command-line switch.\n"]
     pub main_bundle_path: cef_string_t,
-    #[doc = "\n Set to true (1) to have the browser process message loop run in a separate\n thread. If false (0) then the CefDoMessageLoopWork() function must be\n called from your application message loop. This option is only supported\n on Windows and Linux.\n"]
+    #[doc = "\n Set to true (1) to have the browser process message loop run in a separate\n thread. If false (0) then use CefRunMessageLoop() or call\n CefDoMessageLoopWork() regularly from your application message loop. This\n option is only supported on Windows and Linux.\n"]
     pub multi_threaded_message_loop: ::std::os::raw::c_int,
-    #[doc = "\n Set to true (1) to control browser process main (UI) thread message pump\n scheduling via the CefBrowserProcessHandler::OnScheduleMessagePumpWork()\n callback. This option is recommended for use in combination with the\n CefDoMessageLoopWork() function in cases where the CEF message loop must\n be integrated into an existing application message loop (see additional\n comments and warnings on CefDoMessageLoopWork). Enabling this option is\n not recommended for most users; leave this option disabled and use either\n the CefRunMessageLoop() function or multi_threaded_message_loop if\n possible.\n"]
+    #[doc = "\n Set to true (1) to control browser process main (UI) thread message pump\n scheduling via the CefBrowserProcessHandler::OnScheduleMessagePumpWork()\n callback. This option is recommended for use in combination with the\n CefDoMessageLoopWork() function in cases where the CEF message loop must\n be integrated into an existing application message loop (see additional\n comments and warnings on CefDoMessageLoopWork). Scheduling callbacks\n supplement regular CefDoMessageLoopWork() calls; the application must\n continue to schedule calls even when no callback is received. Enabling\n this option is not recommended for most users; leave this option disabled\n and use either the CefRunMessageLoop() function or\n multi_threaded_message_loop if possible.\n"]
     pub external_message_pump: ::std::os::raw::c_int,
     #[doc = "\n Set to true (1) to enable windowless (off-screen) rendering support. Do\n not enable this value if the application does not use windowless rendering\n as it may reduce rendering performance on some systems.\n"]
     pub windowless_rendering_enabled: ::std::os::raw::c_int,
@@ -17844,8 +19058,9 @@ pub enum cef_termination_status_t {
     TS_LAUNCH_FAILED = 4,
     #[doc = "\n On Windows, the OS terminated the process due to code integrity failure.\n"]
     TS_INTEGRITY_FAILURE = 5,
-    #[doc = "\n On Windows, the OS terminated the process due to code integrity failure.\n"]
-    TS_NUM_VALUES = 6,
+    #[doc = "\n The process was proactively terminated by the browser to reclaim memory.\n"]
+    TS_EVICTED_FOR_MEMORY = 6,
+    TS_NUM_VALUES = 7,
 }
 #[repr(u32)]
 #[non_exhaustive]
@@ -18782,16 +19997,7 @@ pub enum cef_menu_id_t {
     MENU_ID_USER_FIRST = 26500,
     MENU_ID_USER_LAST = 28500,
 }
-#[repr(u32)]
-#[non_exhaustive]
-#[doc = "\n Mouse button types.\n"]
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
-pub enum cef_mouse_button_type_t {
-    MBT_LEFT = 0,
-    MBT_MIDDLE = 1,
-    MBT_RIGHT = 2,
-}
-#[doc = "\n Structure representing mouse event information.\n"]
+#[doc = "\n Structure representing mouse event information.\n Used by drag-and-drop and legacy input APIs. For input injection, use\n cef_mouse_input_event_t for mouse input or cef_wheel_input_event_t for wheel\n input instead.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cef_mouse_event_t {
@@ -18813,11 +20019,11 @@ const _: () = {
     ["Offset of field: _cef_mouse_event_t::modifiers"]
         [::std::mem::offset_of!(_cef_mouse_event_t, modifiers) - 8usize];
 };
-#[doc = "\n Structure representing mouse event information.\n"]
+#[doc = "\n Structure representing mouse event information.\n Used by drag-and-drop and legacy input APIs. For input injection, use\n cef_mouse_input_event_t for mouse input or cef_wheel_input_event_t for wheel\n input instead.\n"]
 pub type cef_mouse_event_t = _cef_mouse_event_t;
 #[repr(u32)]
 #[non_exhaustive]
-#[doc = "\n Touch points states types.\n"]
+#[doc = "\n States of a touch contact.\n"]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub enum cef_touch_event_type_t {
     CEF_TET_RELEASED = 0,
@@ -18825,40 +20031,29 @@ pub enum cef_touch_event_type_t {
     CEF_TET_MOVED = 2,
     CEF_TET_CANCELLED = 3,
 }
-#[repr(u32)]
-#[non_exhaustive]
-#[doc = "\n The device type that caused the event.\n"]
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
-pub enum cef_pointer_type_t {
-    CEF_POINTER_TYPE_TOUCH = 0,
-    CEF_POINTER_TYPE_MOUSE = 1,
-    CEF_POINTER_TYPE_PEN = 2,
-    CEF_POINTER_TYPE_ERASER = 3,
-    CEF_POINTER_TYPE_UNKNOWN = 4,
-}
-#[doc = "\n Structure representing touch event information.\n"]
+#[doc = "\n Portable event for one contact in a touch sequence. Positions and contact\n radii are in DIPs. Initialize unused fields to zero. Use with\n CefBrowserHost::SendTouchEvent for raw touch delivery and Chromium gesture\n recognition.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cef_touch_event_t {
-    #[doc = "\n Id of a touch point. Must be unique per touch, can be any number except\n -1. Note that a maximum of 16 concurrent touches will be tracked; touches\n beyond that will be ignored.\n"]
+    #[doc = "\n Identifier of this contact. Must remain unchanged from PRESSED through\n RELEASED or CANCELLED and be unique among active contacts in this browser.\n Any value except -1 is allowed. May be reused after the contact ends.\n Chromium may map this to a different DOM touch identifier. At most 16\n concurrent contacts are tracked; additional contacts are ignored.\n"]
     pub id: ::std::os::raw::c_int,
-    #[doc = "\n X coordinate relative to the left side of the view.\n"]
+    #[doc = "\n Horizontal position in DIPs relative to the left edge of the browser view.\n Preserve fractional values when converting native coordinates.\n"]
     pub x: f32,
-    #[doc = "\n Y coordinate relative to the top side of the view.\n"]
+    #[doc = "\n Vertical position in DIPs relative to the top edge of the browser view.\n"]
     pub y: f32,
-    #[doc = "\n X radius in pixels. Set to 0 if not applicable.\n"]
+    #[doc = "\n Horizontal radius of the contact ellipse in DIPs, before applying\n |rotation_angle|. Must be non-negative. Set both radii to zero when\n contact geometry is unavailable; Chromium then uses a default contact\n size.\n"]
     pub radius_x: f32,
-    #[doc = "\n Y radius in pixels. Set to 0 if not applicable.\n"]
+    #[doc = "\n Vertical radius of the contact ellipse in DIPs, before applying\n |rotation_angle|. Same constraints and default behavior as |radius_x|.\n"]
     pub radius_y: f32,
-    #[doc = "\n Rotation angle in radians. Set to 0 if not applicable.\n"]
+    #[doc = "\n Clockwise rotation of the contact ellipse in degrees, in the range\n [0, 180). Set to zero if rotation is unavailable. Chromium may swap the\n radii and normalize the angle when producing DOM touch events.\n"]
     pub rotation_angle: f32,
-    #[doc = "\n The normalized pressure of the pointer input in the range of [0,1].\n Set to 0 if not applicable.\n"]
+    #[doc = "\n Normalized contact pressure in the range [0, 1]. Zero represents no\n pressure and should also be used when pressure is unavailable.\n"]
     pub pressure: f32,
-    #[doc = "\n The state of the touch point. Touches begin with one CEF_TET_PRESSED event\n followed by zero or more CEF_TET_MOVED events and finally one\n CEF_TET_RELEASED or CEF_TET_CANCELLED event. Events not respecting this\n order will be ignored.\n"]
+    #[doc = "\n State of this contact. Send one CEF_TET_PRESSED event, followed by zero or\n more CEF_TET_MOVED events, then one CEF_TET_RELEASED or CEF_TET_CANCELLED\n event. Duplicate presses and updates for inactive IDs are ignored. Moves\n with unchanged positions are ignored even if other contact data changes.\n"]
     pub type_: cef_touch_event_type_t,
-    #[doc = "\n Bit flags describing any pressed modifier keys. See\n cef_event_flags_t for values.\n"]
+    #[doc = "\n Combination of cef_event_flags_t values describing keyboard modifiers\n when this event occurred.\n"]
     pub modifiers: u32,
-    #[doc = "\n The device type that caused the event.\n"]
+    #[doc = "\n Contact tool type. Use CEF_POINTER_TYPE_TOUCH for a finger,\n CEF_POINTER_TYPE_PEN or CEF_POINTER_TYPE_ERASER for a stylus, and\n CEF_POINTER_TYPE_UNKNOWN when unavailable. Zero selects a finger.\n"]
     pub pointer_type: cef_pointer_type_t,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -18886,7 +20081,7 @@ const _: () = {
     ["Offset of field: _cef_touch_event_t::pointer_type"]
         [::std::mem::offset_of!(_cef_touch_event_t, pointer_type) - 36usize];
 };
-#[doc = "\n Structure representing touch event information.\n"]
+#[doc = "\n Portable event for one contact in a touch sequence. Positions and contact\n radii are in DIPs. Initialize unused fields to zero. Use with\n CefBrowserHost::SendTouchEvent for raw touch delivery and Chromium gesture\n recognition.\n"]
 pub type cef_touch_event_t = _cef_touch_event_t;
 #[repr(u32)]
 #[non_exhaustive]
@@ -18896,64 +20091,6 @@ pub enum cef_paint_element_type_t {
     PET_VIEW = 0,
     PET_POPUP = 1,
 }
-impl cef_event_flags_t {
-    pub const EVENTFLAG_NONE: cef_event_flags_t = cef_event_flags_t(0);
-    pub const EVENTFLAG_CAPS_LOCK_ON: cef_event_flags_t = cef_event_flags_t(1);
-    pub const EVENTFLAG_SHIFT_DOWN: cef_event_flags_t = cef_event_flags_t(2);
-    pub const EVENTFLAG_CONTROL_DOWN: cef_event_flags_t = cef_event_flags_t(4);
-    pub const EVENTFLAG_ALT_DOWN: cef_event_flags_t = cef_event_flags_t(8);
-    pub const EVENTFLAG_LEFT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(16);
-    pub const EVENTFLAG_MIDDLE_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(32);
-    pub const EVENTFLAG_RIGHT_MOUSE_BUTTON: cef_event_flags_t = cef_event_flags_t(64);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_COMMAND_DOWN: cef_event_flags_t = cef_event_flags_t(128);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_NUM_LOCK_ON: cef_event_flags_t = cef_event_flags_t(256);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_IS_KEY_PAD: cef_event_flags_t = cef_event_flags_t(512);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_IS_LEFT: cef_event_flags_t = cef_event_flags_t(1024);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_IS_RIGHT: cef_event_flags_t = cef_event_flags_t(2048);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_ALTGR_DOWN: cef_event_flags_t = cef_event_flags_t(4096);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_IS_REPEAT: cef_event_flags_t = cef_event_flags_t(8192);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_PRECISION_SCROLLING_DELTA: cef_event_flags_t = cef_event_flags_t(16384);
-    #[doc = " Mac OS-X command key."]
-    pub const EVENTFLAG_SCROLL_BY_PAGE: cef_event_flags_t = cef_event_flags_t(32768);
-}
-impl ::std::ops::BitOr<cef_event_flags_t> for cef_event_flags_t {
-    type Output = Self;
-    #[inline]
-    fn bitor(self, other: Self) -> Self {
-        cef_event_flags_t(self.0 | other.0)
-    }
-}
-impl ::std::ops::BitOrAssign for cef_event_flags_t {
-    #[inline]
-    fn bitor_assign(&mut self, rhs: cef_event_flags_t) {
-        self.0 |= rhs.0;
-    }
-}
-impl ::std::ops::BitAnd<cef_event_flags_t> for cef_event_flags_t {
-    type Output = Self;
-    #[inline]
-    fn bitand(self, other: Self) -> Self {
-        cef_event_flags_t(self.0 & other.0)
-    }
-}
-impl ::std::ops::BitAndAssign for cef_event_flags_t {
-    #[inline]
-    fn bitand_assign(&mut self, rhs: cef_event_flags_t) {
-        self.0 &= rhs.0;
-    }
-}
-#[repr(transparent)]
-#[doc = "\n Supported event bit flags.\n"]
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
-pub struct cef_event_flags_t(pub ::std::os::raw::c_uint);
 #[repr(u32)]
 #[non_exhaustive]
 #[doc = "\n Supported menu item types.\n"]
@@ -19198,21 +20335,7 @@ impl ::std::ops::BitAndAssign for cef_quick_menu_edit_state_flags_t {
 #[doc = "\n Supported quick menu state bit flags.\n"]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub struct cef_quick_menu_edit_state_flags_t(pub ::std::os::raw::c_uint);
-#[repr(u32)]
-#[non_exhaustive]
-#[doc = "\n Key event types.\n"]
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
-pub enum cef_key_event_type_t {
-    #[doc = "\n Notification that a key transitioned from \"up\" to \"down\".\n"]
-    KEYEVENT_RAWKEYDOWN = 0,
-    #[doc = "\n Notification that a key was pressed. This does not necessarily correspond\n to a character depending on the key and language. Use KEYEVENT_CHAR for\n character input.\n"]
-    KEYEVENT_KEYDOWN = 1,
-    #[doc = "\n Notification that a key was released.\n"]
-    KEYEVENT_KEYUP = 2,
-    #[doc = "\n Notification that a character was typed. Use this for text input. Key\n down events may generate 0, 1, or more than one character event depending\n on the key, locale, and operating system.\n"]
-    KEYEVENT_CHAR = 3,
-}
-#[doc = "\n Structure representing keyboard event information.\n"]
+#[doc = "\n Structure representing keyboard event information.\n DEPRECATED: Use cef_keyboard_input_event_t with the unified browser and\n Views keyboard callbacks instead. This structure remains supported by legacy\n keyboard callbacks.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cef_key_event_t {
@@ -19258,7 +20381,7 @@ const _: () = {
     ["Offset of field: _cef_key_event_t::focus_on_editable_field"]
         [::std::mem::offset_of!(_cef_key_event_t, focus_on_editable_field) - 32usize];
 };
-#[doc = "\n Structure representing keyboard event information.\n"]
+#[doc = "\n Structure representing keyboard event information.\n DEPRECATED: Use cef_keyboard_input_event_t with the unified browser and\n Views keyboard callbacks instead. This structure remains supported by legacy\n keyboard callbacks.\n"]
 pub type cef_key_event_t = _cef_key_event_t;
 #[repr(u32)]
 #[non_exhaustive]
@@ -19459,7 +20582,8 @@ pub enum cef_dom_form_control_type_t {
     DOM_FORM_CONTROL_TYPE_SELECT_ONE = 29,
     DOM_FORM_CONTROL_TYPE_SELECT_MULTIPLE = 30,
     DOM_FORM_CONTROL_TYPE_TEXT_AREA = 31,
-    DOM_FORM_CONTROL_TYPE_NUM_VALUES = 32,
+    DOM_FORM_CONTROL_TYPE_RANGE_GROUP = 32,
+    DOM_FORM_CONTROL_TYPE_NUM_VALUES = 33,
 }
 #[repr(u32)]
 #[non_exhaustive]
@@ -20015,15 +21139,15 @@ pub enum cef_composition_underline_style_t {
     CEF_CUS_NONE = 3,
     CEF_CUS_NUM_VALUES = 4,
 }
-#[doc = "\n Structure representing IME composition underline information. This is a thin\n wrapper around Blink's WebCompositionUnderline class and should be kept in\n sync with that.\n"]
+#[doc = "\n Structure representing IME composition underline information.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cef_composition_underline_t {
     #[doc = "\n Size of this structure.\n"]
     pub size: usize,
-    #[doc = "\n Underline character range.\n"]
+    #[doc = "\n Range in UTF-16 code units relative to the beginning of the composition\n text.\n"]
     pub range: cef_range_t,
-    #[doc = "\n Text color.\n"]
+    #[doc = "\n Underline color. Also used as the text color when composition text\n coloring is enabled.\n"]
     pub color: cef_color_t,
     #[doc = "\n Background color.\n"]
     pub background_color: cef_color_t,
@@ -20051,7 +21175,7 @@ const _: () = {
     ["Offset of field: _cef_composition_underline_t::style"]
         [::std::mem::offset_of!(_cef_composition_underline_t, style) - 28usize];
 };
-#[doc = "\n Structure representing IME composition underline information. This is a thin\n wrapper around Blink's WebCompositionUnderline class and should be kept in\n sync with that.\n"]
+#[doc = "\n Structure representing IME composition underline information.\n"]
 pub type cef_composition_underline_t = _cef_composition_underline_t;
 #[repr(u32)]
 #[non_exhaustive]
@@ -20320,7 +21444,9 @@ pub enum cef_chrome_page_action_icon_type_t {
     CEF_CPAIT_PAYMENTS_CHURNED_USERS = 47,
     CEF_CPAIT_FAKE_PAGE_ACTION_FOR_DEBUG = 48,
     CEF_CPAIT_WALLET_REMINDER_NOTICE = 49,
-    CEF_CPAIT_NUM_VALUES = 50,
+    CEF_CPAIT_GMAIL_OTP_OPT_IN = 50,
+    CEF_CPAIT_ON_DEVICE_AI = 51,
+    CEF_CPAIT_NUM_VALUES = 52,
 }
 #[repr(u32)]
 #[non_exhaustive]
@@ -20475,7 +21601,7 @@ pub enum cef_permission_request_types_t {
     CEF_PERMISSION_TYPE_CAMERA_STREAM = 4,
     CEF_PERMISSION_TYPE_CAPTURED_SURFACE_CONTROL = 8,
     CEF_PERMISSION_TYPE_CLIPBOARD = 16,
-    CEF_PERMISSION_TYPE_TOP_LEVEL_STORAGE_ACCESS = 32,
+    CEF_PERMISSION_TYPE_TOP_LEVEL_STORAGE_ACCESS_DEPRECATED = 32,
     CEF_PERMISSION_TYPE_DISK_QUOTA = 64,
     CEF_PERMISSION_TYPE_LOCAL_FONTS = 128,
     CEF_PERMISSION_TYPE_GEOLOCATION = 256,
@@ -24908,11 +26034,11 @@ pub struct _cef_browser_host_t {
     #[doc = "\n Issue a BeginFrame request to Chromium.  Only valid when\n cef_window_tInfo::external_begin_frame_enabled is set to true (1).\n"]
     pub send_external_begin_frame:
         ::std::option::Option<unsafe extern "C" fn(self_: *mut _cef_browser_host_t)>,
-    #[doc = "\n Send a key event to the browser.\n"]
+    #[doc = "\n Send a key event to the browser. DEPRECATED: Use SendKeyboardEvent with\n CefKeyboardInputEvent instead.\n"]
     pub send_key_event: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, event: *const cef_key_event_t),
     >,
-    #[doc = "\n Send a mouse click event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view.\n"]
+    #[doc = "\n Send a mouse click event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view. DEPRECATED: Use\n SendMouseEvent with CefMouseInputEvent instead.\n"]
     pub send_mouse_click_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
@@ -24922,7 +26048,7 @@ pub struct _cef_browser_host_t {
             clickCount: ::std::os::raw::c_int,
         ),
     >,
-    #[doc = "\n Send a mouse move event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view.\n"]
+    #[doc = "\n Send a mouse move event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view. DEPRECATED: Use\n SendMouseEvent with CefMouseInputEvent instead.\n"]
     pub send_mouse_move_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
@@ -24930,7 +26056,7 @@ pub struct _cef_browser_host_t {
             mouseLeave: ::std::os::raw::c_int,
         ),
     >,
-    #[doc = "\n Send a mouse wheel event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view. The |deltaX| and |deltaY|\n values represent the movement delta in the X and Y directions\n respectively. In order to scroll inside select popups with window\n rendering disabled cef_render_handler_t::GetScreenPoint should be\n implemented properly.\n"]
+    #[doc = "\n Send a mouse wheel event to the browser. The |x| and |y| coordinates are\n relative to the upper-left corner of the view. The |deltaX| and |deltaY|\n values represent the movement delta in the X and Y directions\n respectively. In order to scroll inside select popups with window\n rendering disabled cef_render_handler_t::GetScreenPoint should be\n implemented properly. DEPRECATED: Use SendWheelEvent with\n CefWheelInputEvent instead.\n"]
     pub send_mouse_wheel_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
@@ -24939,7 +26065,7 @@ pub struct _cef_browser_host_t {
             deltaY: ::std::os::raw::c_int,
         ),
     >,
-    #[doc = "\n Send a touch event to the browser for a windowless browser.\n"]
+    #[doc = "\n Send a portable touch event to web content. Supports off-screen and native\n browser views with Chromium input routing, including out-of-process\n frames. May be called on any thread. Coordinates are in DIPs relative to\n the upper-left corner of the browser view.\n\n Send coherent pressed/moved/released or cancelled sequences with a unique\n ID for each active contact. Delivers raw DOM touch events and lets\n Chromium recognize gestures. Web-content processing and\n cef_input_handler_t::OnPreGestureEvent apply to the generated gestures.\n Invalid event data is ignored with a warning. Invalid contact sequencing\n is silently ignored.\n\n For windowed browsers, events enter the native browser view's touch-\n processing path, including gesture recognition and touch acknowledgments.\n This does not synthesize native OS touch events or require a physical\n touchscreen or --touch-events=enabled. The caller must manage browser\n focus.\n\n To submit an already recognized gesture without raw touch delivery or\n touch recognition, use SendGestureEvent with CefGestureInputEvent instead.\n"]
     pub send_touch_event: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, event: *const cef_touch_event_t),
     >,
@@ -24957,7 +26083,7 @@ pub struct _cef_browser_host_t {
     pub set_windowless_frame_rate: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, frame_rate: ::std::os::raw::c_int),
     >,
-    #[doc = "\n Begins a new composition or updates the existing composition. Blink has a\n special node (a composition node) that allows the input function to change\n text without affecting other DOM nodes. |text| is the optional text that\n will be inserted into the composition node. |underlines| is an optional\n set of ranges that will be underlined in the resulting text.\n |replacement_range| is an optional range of the existing text that will be\n replaced. |selection_range| is an optional range of the resulting text\n that will be selected after insertion or replacement. The\n |replacement_range| value is only used on OS X.\n\n This function may be called multiple times as the composition changes.\n When the client is done making changes the composition should either be\n canceled or completed. To cancel the composition call\n ImeCancelComposition. To complete the composition call either\n ImeCommitText or ImeFinishComposingText. Completion is usually signaled\n when:\n\n 1. The client receives a WM_IME_COMPOSITION message with a GCS_RESULTSTR\n    flag (on Windows), or;\n 2. The client receives a \"commit\" signal of GtkIMContext (on Linux), or;\n 3. insertText of NSTextInput is called (on Mac).\n\n This function is only used when window rendering is disabled.\n"]
+    #[doc = "\n Begins a new composition or updates the existing composition. |text| is\n the optional composition text to insert. |underlines| is an optional set\n of styles for ranges relative to the beginning of the composition text.\n |replacement_range| is an optional range of the existing text that will be\n replaced. |selection_range| must be a valid range, relative to the\n beginning of the composition text, that will be selected after insertion\n or replacement. A collapsed range specifies the cursor position. Text\n offsets and ranges are measured in UTF-16 code units. An NULL |text|\n cancels the composition, if any, and can delete the current selection.\n\n IME functions should be called with an editable element focused. Calls\n with a non-editable target may dispatch DOM events without changing its\n text.\n\n This function may be called multiple times as the composition changes.\n When the client is done making changes the composition should either be\n canceled or completed. To cancel the composition call\n ImeCancelComposition. To complete the composition call either\n ImeCommitText or ImeFinishComposingText. Completion is usually signaled\n when:\n\n 1. The client receives a WM_IME_COMPOSITION message with a GCS_RESULTSTR\n    flag (on Windows), or;\n 2. The client receives a \"commit\" signal of GtkIMContext (on Linux), or;\n 3. insertText of NSTextInput is called (on Mac).\n\n This function is only used when window rendering is disabled.\n"]
     pub ime_set_composition: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
@@ -24968,7 +26094,7 @@ pub struct _cef_browser_host_t {
             selection_range: *const cef_range_t,
         ),
     >,
-    #[doc = "\n Completes the existing composition by optionally inserting the specified\n |text| into the composition node. |replacement_range| is an optional range\n of the existing text that will be replaced. |relative_cursor_pos| is where\n the cursor will be positioned relative to the current cursor position. See\n comments on ImeSetComposition for usage. The |replacement_range| and\n |relative_cursor_pos| values are only used on OS X. This function is only\n used when window rendering is disabled.\n"]
+    #[doc = "\n Inserts |text| and completes the existing composition, if any.\n |replacement_range| is an optional range of the existing text that will be\n replaced, preserving the current selection. When |replacement_range| is\n not specified, |relative_cursor_pos| positions the cursor relative to the\n end of the inserted text. Text offsets and ranges are measured in UTF-16\n code units. An NULL |text| can delete the current selection or composition\n text. To apply the current composition text without replacing it, call\n ImeFinishComposingText. See comments on ImeSetComposition for usage. This\n function is only used when window rendering is disabled.\n"]
     pub ime_commit_text: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
@@ -24977,14 +26103,14 @@ pub struct _cef_browser_host_t {
             relative_cursor_pos: ::std::os::raw::c_int,
         ),
     >,
-    #[doc = "\n Completes the existing composition by applying the current composition\n node contents. If |keep_selection| is false (0) the current selection, if\n any, will be discarded. See comments on ImeSetComposition for usage. This\n function is only used when window rendering is disabled.\n"]
+    #[doc = "\n Completes the existing composition by applying the current composition\n text. If |keep_selection| is false (0) the cursor moves to the end of the\n composition text. See comments on ImeSetComposition for usage. This\n function is only used when window rendering is disabled.\n"]
     pub ime_finish_composing_text: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_browser_host_t,
             keep_selection: ::std::os::raw::c_int,
         ),
     >,
-    #[doc = "\n Cancels the existing composition and discards the composition node\n contents without applying them. See comments on ImeSetComposition for\n usage. This function is only used when window rendering is disabled.\n"]
+    #[doc = "\n Cancels the existing composition and discards the composition text without\n applying it. See comments on ImeSetComposition for usage. This function is\n only used when window rendering is disabled.\n"]
     pub ime_cancel_composition:
         ::std::option::Option<unsafe extern "C" fn(self_: *mut _cef_browser_host_t)>,
     #[doc = "\n Call this function when the user drags the mouse into the web view (before\n calling DragTargetDragOver/DragTargetLeave/DragTargetDrop). |drag_data|\n should not contain file contents as this type of data is not allowed to be\n dragged into the web view. File contents can be removed using\n cef_drag_data_t::ResetFileContents (for example, if |drag_data| comes from\n cef_render_handler_t::StartDragging). This function is only used when\n window rendering is disabled.\n"]
@@ -25040,11 +26166,11 @@ pub struct _cef_browser_host_t {
             max_size: *const cef_size_t,
         ),
     >,
-    #[doc = "\n Set whether the browser's audio is muted.\n"]
+    #[doc = "\n Set whether the browser's audio is muted. This function does not affect\n the muting of audio output caused by capture via cef_audio_handler_t.\n Calling this function with false (0) will not restore normal audio\n playback while capture is active.\n"]
     pub set_audio_muted: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, mute: ::std::os::raw::c_int),
     >,
-    #[doc = "\n Returns true (1) if the browser's audio is muted.  This function can only\n be called on the UI thread.\n"]
+    #[doc = "\n Returns true (1) if the browser's audio is muted. This function can only\n be called on the UI thread. The returned value does not reflect the muting\n of audio output caused by capture via cef_audio_handler_t and may be false\n (0) while capture is active.\n"]
     pub is_audio_muted: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t) -> ::std::os::raw::c_int,
     >,
@@ -25096,6 +26222,34 @@ pub struct _cef_browser_host_t {
     #[doc = "\n Loads the current navigation entry again if the browser needs it (after\n discard()), as a history navigation, so the page gets back its saved\n state. Does nothing otherwise. This function can only be called on the UI\n thread.\n"]
     pub load_if_necessary:
         ::std::option::Option<unsafe extern "C" fn(self_: *mut _cef_browser_host_t)>,
+    #[doc = "\n Send a complete portable keyboard snapshot. Key identity and text are\n preserved without consulting the receiving keyboard layout. Zero timestamp\n uses the dispatch time. Invalid snapshots are ignored with a warning,\n including unsupported types/modifier bits, invalid nonzero DOM encodings,\n negative timestamps, unterminated text buffers, and is_system_key values\n other than zero or one. Supports off-screen and native browser views. May\n be called on any thread.\n\n For windowed browsers, events are forwarded directly to the focused web-\n content renderer, bypassing the native browser view's key-event entry\n point. This does not dispatch input to other native controls or run native\n IME processing. Browser keyboard callbacks and unhandled-event fallback\n handling still apply, including Views accelerator handling.\n\n Text in CEF_KEY_EVENT_RAWKEYDOWN is metadata and does not generate a\n CEF_KEY_EVENT_CHAR event. For ordinary portable typing, send separate\n RAWKEYDOWN, CHAR, and KEYUP events. Native key conversion alone does not\n perform text insertion or IME composition. For off-screen IME composition,\n use ImeSetComposition and related functions.\n"]
+    pub send_keyboard_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_browser_host_t,
+            event: *const _cef_keyboard_input_event_t,
+        ),
+    >,
+    #[doc = "\n Send a portable mouse snapshot to web content. Supports off-screen and\n native browser views with Chromium input routing, including out-of-process\n frames. Events are injected directly into web content, bypassing native\n controls and OS event synthesis. Zero timestamp uses the dispatch time.\n Invalid snapshots are ignored with a warning. May be called on any thread.\n Coordinates are in DIPs; provide both widget and screen positions.\n\n Down/up events must specify the changed button, click count, and the held-\n button modifiers appropriate for that event.\n\n For windowed browsers, this bypasses the native browser view's mouse-\n event entry point. It does not deliver events to browser chrome or Views\n controls, or perform native focus/capture handling. The caller must manage\n browser focus and any required native input capture. Web-content\n processing and cef_input_handler_t::OnPreMouseEvent still apply.\n"]
+    pub send_mouse_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_browser_host_t,
+            event: *const _cef_mouse_input_event_t,
+        ),
+    >,
+    #[doc = "\n Send a portable gesture snapshot to web content. Supports off-screen and\n native browser views with Chromium input routing, including out-of-process\n frames. Events are injected directly into web content, bypassing native\n controls and OS event synthesis. Zero timestamp uses the dispatch time.\n Invalid snapshots are ignored with a warning. May be called on any thread.\n Coordinates are in DIPs; provide both widget and screen positions.\n\n Send coherent begin/update/end sequences and populate only the fields that\n apply to the gesture type. Chromium may consume or filter gestures before\n the pre-handler, for example disabled pinch zoom.\n\n For windowed browsers, this bypasses the native browser view's gesture-\n event entry point. It does not deliver events to browser chrome or Views\n controls, or perform native focus/capture handling. The caller must manage\n browser focus and any required native input capture. Web-content\n processing and cef_input_handler_t::OnPreGestureEvent still apply.\n\n This submits an already recognized gesture without running a native\n touch/trackpad recognizer or synthesizing the underlying DOM touch events.\n For raw touch delivery and Chromium gesture recognition, use\n SendTouchEvent instead.\n"]
+    pub send_gesture_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_browser_host_t,
+            event: *const _cef_gesture_input_event_t,
+        ),
+    >,
+    #[doc = "\n Send a portable wheel snapshot to web content. Supports off-screen and\n native browser views with Chromium input routing, including out-of-process\n frames. Events are injected directly into web content, bypassing native\n controls and OS event synthesis. Zero timestamp uses the dispatch time.\n Invalid snapshots are ignored with a warning. May be called on any thread.\n Coordinates are in DIPs; provide both widget and screen positions.\n\n For windowed browsers, this bypasses native OS wheel-event dispatch and\n translation. It does not deliver events to browser chrome or Views\n controls, or perform native focus/capture handling. The caller must manage\n browser focus and any required native input capture. DOM wheel listeners\n and Chromium's wheel acknowledgment, scrolling and gesture processing\n still apply. There is currently no cef_input_handler_t callback for\n wheels.\n\n Use this function for wheel/trackpad scrolling. SendGestureEvent submits\n already recognized gestures and does not replace DOM wheel delivery.\n"]
+    pub send_wheel_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_browser_host_t,
+            event: *const _cef_wheel_input_event_t,
+        ),
+    >,
     #[doc = "\n Enable or disable CDP accessibility tree viewport collapse for this\n browser. When enabled, off-screen landmarks and headings are serialized as\n summaries and other off-screen nodes are pruned. Overrides the\n cef_browser_tSettings.ax_viewport_collapse value. If called on the UI\n thread the change will be applied immediately. Otherwise, the change will\n be applied asynchronously on the UI thread. WARNING: This collapses the\n CDP accessibility tree and disables CDP dynamic tree updates (nodesUpdated\n events). The DevTools Accessibility panel will show an incomplete tree.\n Platform screen readers (NVDA, JAWS, VoiceOver) are unaffected - they use\n a separate code path.\n"]
     pub set_ax_viewport_collapse: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_host_t, enabled: ::std::os::raw::c_int),
@@ -25103,7 +26257,7 @@ pub struct _cef_browser_host_t {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 616usize];
+    ["Size of _cef_browser_host_t"][::std::mem::size_of::<_cef_browser_host_t>() - 648usize];
     ["Alignment of _cef_browser_host_t"][::std::mem::align_of::<_cef_browser_host_t>() - 8usize];
     ["Offset of field: _cef_browser_host_t::base"]
         [::std::mem::offset_of!(_cef_browser_host_t, base) - 0usize];
@@ -25249,8 +26403,16 @@ const _: () = {
         [::std::mem::offset_of!(_cef_browser_host_t, is_discarded) - 592usize];
     ["Offset of field: _cef_browser_host_t::load_if_necessary"]
         [::std::mem::offset_of!(_cef_browser_host_t, load_if_necessary) - 600usize];
+    ["Offset of field: _cef_browser_host_t::send_keyboard_event"]
+        [::std::mem::offset_of!(_cef_browser_host_t, send_keyboard_event) - 608usize];
+    ["Offset of field: _cef_browser_host_t::send_mouse_event"]
+        [::std::mem::offset_of!(_cef_browser_host_t, send_mouse_event) - 616usize];
+    ["Offset of field: _cef_browser_host_t::send_gesture_event"]
+        [::std::mem::offset_of!(_cef_browser_host_t, send_gesture_event) - 624usize];
+    ["Offset of field: _cef_browser_host_t::send_wheel_event"]
+        [::std::mem::offset_of!(_cef_browser_host_t, send_wheel_event) - 632usize];
     ["Offset of field: _cef_browser_host_t::set_ax_viewport_collapse"]
-        [::std::mem::offset_of!(_cef_browser_host_t, set_ax_viewport_collapse) - 608usize];
+        [::std::mem::offset_of!(_cef_browser_host_t, set_ax_viewport_collapse) - 640usize];
 };
 #[doc = "\n Structure used to represent the browser process aspects of a browser. The\n functions of this structure can only be called in the browser process. They\n may be called on any thread in that process unless otherwise indicated in\n the comments.\n\n NOTE: This struct is allocated DLL-side.\n"]
 pub type cef_browser_host_t = _cef_browser_host_t;
@@ -25282,13 +26444,13 @@ unsafe extern "C" {
         browser_id: ::std::os::raw::c_int,
     ) -> *mut cef_browser_t;
 }
-#[doc = "\n Implement this structure to handle audio events.\n\n NOTE: This struct is allocated client-side.\n"]
+#[doc = "\n Implement this structure to receive captured audio from Alloy style\n browsers. The browser's audio output is muted during capture. Clients that\n require audible playback must provide their own playback of the audio data\n received via OnAudioStreamPacket.\n\n NOTE: This struct is allocated client-side.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cef_audio_handler_t {
     #[doc = "\n Base structure.\n"]
     pub base: cef_base_ref_counted_t,
-    #[doc = "\n Called on the UI thread to allow configuration of audio stream parameters.\n Return true (1) to proceed with audio stream capture, or false (0) to\n cancel it. All members of |params| can optionally be configured here, but\n they are also pre-filled with some sensible defaults.\n"]
+    #[doc = "\n Called on the UI thread to allow configuration of audio stream parameters.\n Return true (1) to proceed with audio stream capture and mute the\n browser's audio output, or false (0) to cancel capture and leave normal\n audio playback unchanged. All members of |params| can optionally be\n configured here, but they are also pre-filled with some sensible defaults.\n"]
     pub get_audio_parameters: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_audio_handler_t,
@@ -25315,7 +26477,7 @@ pub struct _cef_audio_handler_t {
             pts: i64,
         ),
     >,
-    #[doc = "\n Called on the UI thread when the stream has stopped. OnAudioSteamStopped\n will always be called after OnAudioStreamStarted; both functions may be\n called multiple times for the same stream.\n"]
+    #[doc = "\n Called on the UI thread when the stream has stopped. OnAudioStreamStopped\n will always be called after OnAudioStreamStarted; both functions may be\n called multiple times for the same stream.\n"]
     pub on_audio_stream_stopped: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_audio_handler_t, browser: *mut _cef_browser_t),
     >,
@@ -25345,7 +26507,7 @@ const _: () = {
     ["Offset of field: _cef_audio_handler_t::on_audio_stream_error"]
         [::std::mem::offset_of!(_cef_audio_handler_t, on_audio_stream_error) - 72usize];
 };
-#[doc = "\n Implement this structure to handle audio events.\n\n NOTE: This struct is allocated client-side.\n"]
+#[doc = "\n Implement this structure to receive captured audio from Alloy style\n browsers. The browser's audio output is muted during capture. Clients that\n require audible playback must provide their own playback of the audio data\n received via OnAudioStreamPacket.\n\n NOTE: This struct is allocated client-side.\n"]
 pub type cef_audio_handler_t = _cef_audio_handler_t;
 #[doc = "\n Implement this structure to handle events related to commands. The functions\n of this structure will be called on the UI thread.\n\n NOTE: This struct is allocated client-side.\n"]
 #[repr(C)]
@@ -26818,7 +27980,7 @@ pub type cef_download_handler_t = _cef_download_handler_t;
 pub struct _cef_drag_handler_t {
     #[doc = "\n Base structure.\n"]
     pub base: cef_base_ref_counted_t,
-    #[doc = "\n Called when an external drag event enters the browser window. |dragData|\n contains the drag event data and |mask| represents the type of drag\n operation. Return false (0) for default drag handling behavior or true (1)\n to cancel the drag event.\n"]
+    #[doc = "\n Called when a drag event enters the browser's web view. Drag events may\n originate outside the browser or within the web view itself. |dragData|\n contains the drag event data and |mask| represents the allowed drag\n operations. Return false (0) for default drag handling behavior or true\n (1) to cancel the drag event, including dropping within the web view. Only\n used with Alloy style.\n"]
     pub on_drag_enter: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_drag_handler_t,
@@ -26991,6 +28153,65 @@ const _: () = {
 };
 #[doc = "\n Implement this structure to handle events related to cef_frame_t life span.\n The order of callbacks is:\n\n (1) During initial cef_browser_host_t creation and navigation of the main\n frame:\n - cef_frame_handler_t::OnFrameCreated => The initial main frame object has\n   been created. Any commands will be queued until the frame is attached.\n - cef_frame_handler_t::OnMainFrameChanged => The initial main frame object\n   has been assigned to the browser.\n - cef_life_span_handler_t::OnAfterCreated => The browser is now valid and\n   can be used.\n - cef_frame_handler_t::OnFrameAttached => The initial main frame object is\n   now connected to its peer in the renderer process. Commands can be routed.\n\n (2) During further cef_browser_host_t navigation/loading of the main frame\n     and/or sub-frames:\n - cef_frame_handler_t::OnFrameCreated => A new main frame or sub-frame\n   object has been created. Any commands will be queued until the frame is\n   attached.\n - cef_frame_handler_t::OnFrameAttached => A new main frame or sub-frame\n   object is now connected to its peer in the renderer process. Commands can\n   be routed.\n - cef_frame_handler_t::OnFrameDetached => An existing main frame or sub-\n   frame object has lost its connection to the renderer process. If multiple\n   objects are detached at the same time then notifications will be sent for\n   any sub-frame objects before the main frame object. Commands can no longer\n   be routed and will be discarded.\n - CefFremeHadler::OnFrameDestroyed => An existing main frame or sub-frame\n   object has been destroyed.\n - cef_frame_handler_t::OnMainFrameChanged => A new main frame object has\n   been assigned to the browser. This will only occur with cross-origin\n   navigation or re-navigation after renderer process termination (due to\n   crashes, etc).\n\n (3) During final cef_browser_host_t destruction of the main frame:\n - cef_frame_handler_t::OnFrameDetached => Any sub-frame objects have lost\n   their connection to the renderer process. Commands can no longer be routed\n   and will be discarded.\n - CefFreameHandler::OnFrameDestroyed => Any sub-frame objects have been\n   destroyed.\n - cef_life_span_handler_t::OnBeforeClose => The browser has been destroyed.\n - cef_frame_handler_t::OnFrameDetached => The main frame object have lost\n   its connection to the renderer process. Notifications will be sent for any\n   sub-frame objects before the main frame object. Commands can no longer be\n   routed and will be discarded.\n - CefFreameHandler::OnFrameDestroyed => The main frame object has been\n   destroyed.\n - cef_frame_handler_t::OnMainFrameChanged => The final main frame object has\n   been removed from the browser.\n\n Special handling applies for cross-origin loading on creation/navigation of\n sub-frames, and cross-origin loading on creation of new popup browsers. A\n temporary frame will first be created in the parent frame's renderer\n process. This temporary frame will never attach and will be discarded after\n the real cross-origin frame is created in the new/target renderer process.\n The client will receive creation callbacks for the temporary frame, followed\n by cross-origin navigation callbacks (2) for the transition from the\n temporary frame to the real frame. The temporary frame will not receive or\n execute commands during this transitional period (any sent commands will be\n discarded).\n\n When the main frame navigates to a different origin the OnMainFrameChanged\n callback (2) will be executed with the old and new main frame objects.\n\n Callbacks will not be executed for placeholders that may be created during\n pre-commit navigation for sub-frames that do not yet exist in the renderer\n process. Placeholders will have cef_frame_t::get_identifier() == -4.\n\n The functions of this structure will be called on the UI thread unless\n otherwise indicated.\n\n NOTE: This struct is allocated client-side.\n"]
 pub type cef_frame_handler_t = _cef_frame_handler_t;
+#[doc = "\n Handles portable input events on the UI thread. Keyboard callbacks run\n before the corresponding cef_keyboard_handler_t callbacks.\n\n NOTE: This struct is allocated client-side.\n"]
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cef_input_handler_t {
+    #[doc = "\n Base structure.\n"]
+    pub base: cef_base_ref_counted_t,
+    #[doc = "\n Called before keyboard input is offered to the renderer. Return true (1)\n to consume the event. To structureify it as an application shortcut for\n OnKeyboardEvent, set |is_keyboard_shortcut| to true (1) and return false\n (0). Otherwise, return false (0) to try\n cef_keyboard_handler_t::OnPreKeyEvent (if provided) before continuing\n normal processing. |is_keyboard_shortcut| is initially false (0).\n\n Returning true (1) for RAWKEYDOWN causes Chromium to suppress subsequent\n CHAR and KEYUP events until the next keydown. Suppressed events do not\n reach these callbacks, except that Escape KEYUP is still offered to\n OnPreKeyboardEvent.\n"]
+    pub on_pre_keyboard_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_input_handler_t,
+            browser: *mut _cef_browser_t,
+            event: *const _cef_keyboard_input_event_t,
+            context: *const _cef_input_event_context_t,
+            is_keyboard_shortcut: *mut ::std::os::raw::c_int,
+        ) -> ::std::os::raw::c_int,
+    >,
+    #[doc = "\n Called for keyboard events left unhandled by the renderer. Return true (1)\n to consume the event or false (0) to try\n cef_keyboard_handler_t::OnKeyEvent (if provided) before allowing normal\n platform fallback.\n\n This is not an observer for every submitted event. Renderer-consumed\n editing commands and events marked internally to skip unhandled processing\n do not reach this callback. Do not assume a complete down/character/up\n callback sequence.\n"]
+    pub on_keyboard_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_input_handler_t,
+            browser: *mut _cef_browser_t,
+            event: *const _cef_keyboard_input_event_t,
+            context: *const _cef_input_event_context_t,
+        ) -> ::std::os::raw::c_int,
+    >,
+    #[doc = "\n Called before a mouse event is offered to the renderer. Return true (1) to\n consume the event or false (0) to continue normal processing. Wheel events\n are not delivered here. The snapshot uses the receiving widget's DIPs; it\n may differ from injected coordinates after frame or popup routing. No\n native event handle is available. If consuming a down event, also consume\n its corresponding up event to preserve a coherent event stream. Keep\n handling simple and defer complex work to avoid re-entrancy.\n"]
+    pub on_pre_mouse_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_input_handler_t,
+            browser: *mut _cef_browser_t,
+            event: *const _cef_mouse_input_event_t,
+        ) -> ::std::os::raw::c_int,
+    >,
+    #[doc = "\n Called before a gesture event is offered to the renderer. Return true (1)\n to consume the event or false (0) to continue normal processing. This is a\n handling opportunity, not notification of every submitted gesture.\n Chromium may filter gestures before this callback. No native event handle\n is available. Preserve coherent gesture sequences when consuming events\n and defer complex work to avoid re-entrancy.\n"]
+    pub on_pre_gesture_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_input_handler_t,
+            browser: *mut _cef_browser_t,
+            event: *const _cef_gesture_input_event_t,
+        ) -> ::std::os::raw::c_int,
+    >,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of _cef_input_handler_t"][::std::mem::size_of::<_cef_input_handler_t>() - 72usize];
+    ["Alignment of _cef_input_handler_t"][::std::mem::align_of::<_cef_input_handler_t>() - 8usize];
+    ["Offset of field: _cef_input_handler_t::base"]
+        [::std::mem::offset_of!(_cef_input_handler_t, base) - 0usize];
+    ["Offset of field: _cef_input_handler_t::on_pre_keyboard_event"]
+        [::std::mem::offset_of!(_cef_input_handler_t, on_pre_keyboard_event) - 40usize];
+    ["Offset of field: _cef_input_handler_t::on_keyboard_event"]
+        [::std::mem::offset_of!(_cef_input_handler_t, on_keyboard_event) - 48usize];
+    ["Offset of field: _cef_input_handler_t::on_pre_mouse_event"]
+        [::std::mem::offset_of!(_cef_input_handler_t, on_pre_mouse_event) - 56usize];
+    ["Offset of field: _cef_input_handler_t::on_pre_gesture_event"]
+        [::std::mem::offset_of!(_cef_input_handler_t, on_pre_gesture_event) - 64usize];
+};
+#[doc = "\n Handles portable input events on the UI thread. Keyboard callbacks run\n before the corresponding cef_keyboard_handler_t callbacks.\n\n NOTE: This struct is allocated client-side.\n"]
+pub type cef_input_handler_t = _cef_input_handler_t;
 #[doc = "\n Callback structure used for asynchronous continuation of JavaScript dialog\n requests.\n\n NOTE: This struct is allocated DLL-side.\n"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -27081,7 +28302,7 @@ pub type cef_jsdialog_handler_t = _cef_jsdialog_handler_t;
 pub struct _cef_keyboard_handler_t {
     #[doc = "\n Base structure.\n"]
     pub base: cef_base_ref_counted_t,
-    #[doc = "\n Called before a keyboard event is sent to the renderer. |event| contains\n information about the keyboard event. |os_event| is the operating system\n event message, if any. Return true (1) if the event was handled or false\n (0) otherwise. If the event will be handled in on_key_event() as a\n keyboard shortcut set |is_keyboard_shortcut| to true (1) and return false\n (0).\n"]
+    #[doc = "\n Called before a keyboard event is sent to the renderer. |event| contains\n information about the keyboard event. |os_event| is the operating system\n event message, if any. Return true (1) if the event was handled or false\n (0) otherwise. If the event will be handled in on_key_event() as a\n keyboard shortcut set |is_keyboard_shortcut| to true (1) and return false\n (0). DEPRECATED: Use cef_input_handler_t::OnPreKeyboardEvent instead,\n which provides a platform-independent CefKeyboardInputEvent.\n"]
     pub on_pre_key_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_keyboard_handler_t,
@@ -27091,7 +28312,7 @@ pub struct _cef_keyboard_handler_t {
             is_keyboard_shortcut: *mut ::std::os::raw::c_int,
         ) -> ::std::os::raw::c_int,
     >,
-    #[doc = "\n Called after the renderer and JavaScript in the page has had a chance to\n handle the event. |event| contains information about the keyboard event.\n |os_event| is the operating system event message, if any. Return true (1)\n if the keyboard event was handled or false (0) otherwise.\n"]
+    #[doc = "\n Called after the renderer and JavaScript in the page has had a chance to\n handle the event. |event| contains information about the keyboard event.\n |os_event| is the operating system event message, if any. Return true (1)\n if the keyboard event was handled or false (0) otherwise. DEPRECATED: Use\n cef_input_handler_t::OnKeyboardEvent instead, which provides a platform-\n independent CefKeyboardInputEvent.\n"]
     pub on_key_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_keyboard_handler_t,
@@ -27801,7 +29022,7 @@ pub struct _cef_render_handler_t {
             y: f64,
         ),
     >,
-    #[doc = "\n Called when the IME composition range has changed. |selected_range| is the\n range of characters that have been selected. |character_bounds| is the\n bounds of each character in view coordinates.\n"]
+    #[doc = "\n Called when the IME composition range has changed. |selected_range| is the\n range of the composition text in UTF-16 code units. |character_bounds|\n contains the bounds of each UTF-16 code unit in view coordinates.\n"]
     pub on_ime_composition_range_changed: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_render_handler_t,
@@ -27811,7 +29032,7 @@ pub struct _cef_render_handler_t {
             character_bounds: *const cef_rect_t,
         ),
     >,
-    #[doc = "\n Called when text selection has changed for the specified |browser|.\n |selected_text| is the currently selected text and |selected_range| is the\n character range.\n"]
+    #[doc = "\n Called when text selection has changed for the specified |browser|.\n |selected_text| is the currently selected text and |selected_range| is the\n range in UTF-16 code units.\n\n |selected_text| is NULL for editable password fields, including fields\n Chromium identifies as having previously contained password text. Password\n selection ranges are accurate for ASCII input. Non-ASCII input can produce\n ranges that differ from DOM selection offsets due to Chromium's password\n masking.\n"]
     pub on_text_selection_changed: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_render_handler_t,
@@ -28615,7 +29836,7 @@ pub type cef_request_handler_t = _cef_request_handler_t;
 pub struct _cef_client_t {
     #[doc = "\n Base structure.\n"]
     pub base: cef_base_ref_counted_t,
-    #[doc = "\n Return the handler for audio rendering events.\n"]
+    #[doc = "\n Return the handler for audio capture events. Only supported with Alloy\n style browsers. If no handler is provided normal audio playback will be\n used. See cef_audio_handler_t for audio capture behavior.\n"]
     pub get_audio_handler: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_client_t) -> *mut _cef_audio_handler_t,
     >,
@@ -28663,7 +29884,7 @@ pub struct _cef_client_t {
     pub get_jsdialog_handler: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_client_t) -> *mut _cef_jsdialog_handler_t,
     >,
-    #[doc = "\n Return the handler for keyboard events.\n"]
+    #[doc = "\n Return the handler for keyboard events. DEPRECATED: Implement\n get_input_handler() and use cef_input_handler_t for keyboard callbacks\n instead.\n"]
     pub get_keyboard_handler: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_client_t) -> *mut _cef_keyboard_handler_t,
     >,
@@ -28697,10 +29918,14 @@ pub struct _cef_client_t {
             message: *mut _cef_process_message_t,
         ) -> ::std::os::raw::c_int,
     >,
+    #[doc = "\n Return the unified input handler. Its keyboard callbacks run before\n cef_keyboard_handler_t callbacks, which are called when the unified\n callback is unhandled.\n"]
+    pub get_input_handler: ::std::option::Option<
+        unsafe extern "C" fn(self_: *mut _cef_client_t) -> *mut _cef_input_handler_t,
+    >,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of _cef_client_t"][::std::mem::size_of::<_cef_client_t>() - 192usize];
+    ["Size of _cef_client_t"][::std::mem::size_of::<_cef_client_t>() - 200usize];
     ["Alignment of _cef_client_t"][::std::mem::align_of::<_cef_client_t>() - 8usize];
     ["Offset of field: _cef_client_t::base"][::std::mem::offset_of!(_cef_client_t, base) - 0usize];
     ["Offset of field: _cef_client_t::get_audio_handler"]
@@ -28741,6 +29966,8 @@ const _: () = {
         [::std::mem::offset_of!(_cef_client_t, get_request_handler) - 176usize];
     ["Offset of field: _cef_client_t::on_process_message_received"]
         [::std::mem::offset_of!(_cef_client_t, on_process_message_received) - 184usize];
+    ["Offset of field: _cef_client_t::get_input_handler"]
+        [::std::mem::offset_of!(_cef_client_t, get_input_handler) - 192usize];
 };
 #[doc = "\n Implement this structure to provide handler implementations.\n\n NOTE: This struct is allocated client-side.\n"]
 pub type cef_client_t = _cef_client_t;
@@ -28985,7 +30212,7 @@ pub struct _cef_browser_process_handler_t {
             current_directory: *const cef_string_t,
         ) -> ::std::os::raw::c_int,
     >,
-    #[doc = "\n Called from any thread when work has been scheduled for the browser\n process main (UI) thread. This callback is used in combination with\n cef_settings_t.external_message_pump and cef_do_message_loop_work() in\n cases where the CEF message loop must be integrated into an existing\n application message loop (see additional comments and warnings on\n CefDoMessageLoopWork). This callback should schedule a\n cef_do_message_loop_work() call to happen on the main (UI) thread.\n |delay_ms| is the requested delay in milliseconds. If |delay_ms| is <= 0\n then the call should happen reasonably soon. If |delay_ms| is > 0 then the\n call should be scheduled to happen after the specified delay and any\n currently pending scheduled call should be cancelled.\n"]
+    #[doc = "\n Called from any thread when work has been scheduled for the browser\n process main (UI) thread. This callback is used in combination with\n cef_settings_t.external_message_pump and cef_do_message_loop_work() in\n cases where the CEF message loop must be integrated into an existing\n application message loop (see additional comments and warnings on\n CefDoMessageLoopWork). This callback should schedule a\n cef_do_message_loop_work() call to happen on the main (UI) thread.\n |delay_ms| is the requested delay in milliseconds. If |delay_ms| is <= 0\n then the call should happen reasonably soon. If |delay_ms| is > 0 then\n replace any pending scheduled call with a call after the specified delay\n or after the application's maximum pumping interval, whichever is shorter.\n\n The application must also schedule cef_do_message_loop_work() calls when\n no callback is received. Scheduling callbacks do not provide a complete\n sequence of requests for processing all CEF work. A maximum pumping\n interval of approximately 33 milliseconds between calls (30 calls per\n second) is recommended. Marshal scheduling requests to the main\n application thread and avoid recursively calling\n cef_do_message_loop_work(); defer additional work until the active call\n returns.\n"]
     pub on_schedule_message_pump_work: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_browser_process_handler_t, delay_ms: i64),
     >,
@@ -30375,7 +31602,7 @@ unsafe extern "C" {
     pub fn cef_shutdown();
 }
 unsafe extern "C" {
-    #[doc = "\n Perform a single iteration of CEF message loop processing. This function is\n provided for cases where the CEF message loop must be integrated into an\n existing application message loop. Use of this function is not recommended\n for most users; use either the cef_run_message_loop() function or\n cef_settings_t.multi_threaded_message_loop if possible. When using this\n function care must be taken to balance performance against excessive CPU\n usage. It is recommended to enable the cef_settings_t.external_message_pump\n option when using this function so that\n cef_browser_process_handler_t::on_schedule_message_pump_work() callbacks can\n facilitate the scheduling process. This function should only be called on\n the main application thread and only if cef_initialize() is called with a\n cef_settings_t.multi_threaded_message_loop value of false (0). This function\n will not block.\n"]
+    #[doc = "\n Perform a single iteration of CEF message loop processing. This function is\n provided for cases where the CEF message loop must be integrated into an\n existing application message loop. Use of this function is not recommended\n for most users; use either the cef_run_message_loop() function or\n cef_settings_t.multi_threaded_message_loop if possible. When using this\n function care must be taken to balance performance against excessive CPU\n usage. It is recommended to enable the cef_settings_t.external_message_pump\n option when using this function so that\n cef_browser_process_handler_t::on_schedule_message_pump_work() callbacks can\n facilitate the scheduling process.\n\n This function must be called regularly, including when external_message_pump\n is enabled and no on_schedule_message_pump_work() callback has been\n received. Scheduling callbacks do not provide a complete sequence of\n requests for processing all CEF work. A maximum interval of approximately 33\n milliseconds between calls (30 calls per second) is recommended. Calling too\n infrequently may starve CEF work; calling too frequently may increase CPU\n usage.\n\n This function should only be called on the main application thread and only\n if cef_initialize() is called with a\n cef_settings_t.multi_threaded_message_loop value of false (0). Avoid\n recursively calling this function; defer additional work until the active\n call returns. This function will not block.\n"]
     pub fn cef_do_message_loop_work();
 }
 unsafe extern "C" {
@@ -30413,6 +31640,8 @@ pub enum cef_component_update_error_t {
     CEF_COMPONENT_UPDATE_ERROR_INVALID_ARGUMENT = 7,
     #[doc = "\n Bad CRX data callback.\n"]
     CEF_COMPONENT_UPDATE_ERROR_BAD_CRX_DATA_CALLBACK = 8,
+    #[doc = "\n Component updates are disabled.\n"]
+    CEF_COMPONENT_UPDATE_ERROR_UPDATE_DISABLED = 9,
 }
 #[repr(u32)]
 #[non_exhaustive]
@@ -31892,7 +33121,7 @@ pub struct _cef_view_delegate_t {
             new_bounds: *const cef_rect_t,
         ),
     >,
-    #[doc = "\n Called when |view| gains focus.\n"]
+    #[doc = "\n Called when |view| gains focus within its containing Window. Containers,\n including cef_window_t, are not focusable by default; call\n SetFocusable(true (1)) and request_focus() to focus them. This callback\n does not report focus gained by child Views or activation of the native\n Window. Use cef_window_delegate_t::OnWindowActivationChanged for native\n Window activation.\n"]
     pub on_focus: ::std::option::Option<
         unsafe extern "C" fn(self_: *mut _cef_view_delegate_t, view: *mut _cef_view_t),
     >,
@@ -33164,7 +34393,7 @@ unsafe extern "C" {
 pub struct _cef_textfield_delegate_t {
     #[doc = "\n Base structure.\n"]
     pub base: cef_view_delegate_t,
-    #[doc = "\n Called when |textfield| receives a keyboard event. |event| contains\n information about the keyboard event. Return true (1) if the keyboard\n event was handled or false (0) otherwise for default handling.\n"]
+    #[doc = "\n Called when |textfield| receives a keyboard event. |event| contains\n information about the keyboard event. Return true (1) if the keyboard\n event was handled or false (0) otherwise for default handling. On macOS,\n native Views text interpretation may deliver KEYEVENT_CHAR instead of a\n printable keydown, followed by KEYEVENT_KEYUP. Do not assume that every\n keyup has a corresponding keydown callback. DEPRECATED: Use\n OnKeyboardEvent with CefKeyboardInputEvent instead.\n"]
     pub on_key_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_textfield_delegate_t,
@@ -33179,11 +34408,19 @@ pub struct _cef_textfield_delegate_t {
             textfield: *mut _cef_textfield_t,
         ),
     >,
+    #[doc = "\n Called when |textfield| receives a keyboard event. |event| contains the\n resolved platform-independent keyboard snapshot. Return true (1) to handle\n the event or false (0) to try OnKeyEvent before default handling.\n\n On macOS, native Views text interpretation may consume a printable keydown\n and deliver CEF_KEY_EVENT_CHAR instead. CEF_KEY_EVENT_KEYUP can still\n follow, so do not assume that every keyup has a corresponding keydown\n callback.\n"]
+    pub on_keyboard_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_textfield_delegate_t,
+            textfield: *mut _cef_textfield_t,
+            event: *const _cef_keyboard_input_event_t,
+        ) -> ::std::os::raw::c_int,
+    >,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
     ["Size of _cef_textfield_delegate_t"]
-        [::std::mem::size_of::<_cef_textfield_delegate_t>() - 144usize];
+        [::std::mem::size_of::<_cef_textfield_delegate_t>() - 152usize];
     ["Alignment of _cef_textfield_delegate_t"]
         [::std::mem::align_of::<_cef_textfield_delegate_t>() - 8usize];
     ["Offset of field: _cef_textfield_delegate_t::base"]
@@ -33192,6 +34429,8 @@ const _: () = {
         [::std::mem::offset_of!(_cef_textfield_delegate_t, on_key_event) - 128usize];
     ["Offset of field: _cef_textfield_delegate_t::on_after_user_action"]
         [::std::mem::offset_of!(_cef_textfield_delegate_t, on_after_user_action) - 136usize];
+    ["Offset of field: _cef_textfield_delegate_t::on_keyboard_event"]
+        [::std::mem::offset_of!(_cef_textfield_delegate_t, on_keyboard_event) - 144usize];
 };
 #[doc = "\n Implement this structure to handle Textfield events. The functions of this\n structure will be called on the browser process UI thread unless otherwise\n indicated.\n\n NOTE: This struct is allocated client-side.\n"]
 pub type cef_textfield_delegate_t = _cef_textfield_delegate_t;
@@ -33528,7 +34767,7 @@ pub struct _cef_window_delegate_t {
             command_id: ::std::os::raw::c_int,
         ) -> ::std::os::raw::c_int,
     >,
-    #[doc = "\n Called after all other controls in the window have had a chance to handle\n the event. |event| contains information about the keyboard event. Return\n true (1) if the keyboard event was handled or false (0) otherwise.\n"]
+    #[doc = "\n Called after all other controls in the window have had a chance to handle\n the event. |event| contains information about the keyboard event. Return\n true (1) if the keyboard event was handled or false (0) otherwise. On\n macOS, native Views text interpretation may deliver KEYEVENT_CHAR instead\n of a printable keydown, followed by KEYEVENT_KEYUP. Do not assume that\n every keyup has a corresponding keydown callback. DEPRECATED: Use\n OnKeyboardEvent with CefKeyboardInputEvent instead.\n"]
     pub on_key_event: ::std::option::Option<
         unsafe extern "C" fn(
             self_: *mut _cef_window_delegate_t,
@@ -33556,10 +34795,18 @@ pub struct _cef_window_delegate_t {
             properties: *mut _cef_linux_window_properties_t,
         ) -> ::std::os::raw::c_int,
     >,
+    #[doc = "\n Called after all other controls in the window have had a chance to handle\n the event. |event| contains the resolved platform-independent keyboard\n snapshot. Return true (1) to handle the event or false (0) to try\n OnKeyEvent before default handling.\n\n On macOS, native Views text interpretation may consume a printable keydown\n and deliver CEF_KEY_EVENT_CHAR instead. CEF_KEY_EVENT_KEYUP can still\n follow, so do not assume that every keyup has a corresponding keydown\n callback. This applies to input routed through native Views controls;\n BrowserView input follows the browser keyboard event dispatch path.\n"]
+    pub on_keyboard_event: ::std::option::Option<
+        unsafe extern "C" fn(
+            self_: *mut _cef_window_delegate_t,
+            window: *mut _cef_window_t,
+            event: *const _cef_keyboard_input_event_t,
+        ) -> ::std::os::raw::c_int,
+    >,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of _cef_window_delegate_t"][::std::mem::size_of::<_cef_window_delegate_t>() - 312usize];
+    ["Size of _cef_window_delegate_t"][::std::mem::size_of::<_cef_window_delegate_t>() - 320usize];
     ["Alignment of _cef_window_delegate_t"]
         [::std::mem::align_of::<_cef_window_delegate_t>() - 8usize];
     ["Offset of field: _cef_window_delegate_t::base"]
@@ -33612,6 +34859,8 @@ const _: () = {
         [::std::mem::offset_of!(_cef_window_delegate_t, get_window_runtime_style) - 296usize];
     ["Offset of field: _cef_window_delegate_t::get_linux_window_properties"]
         [::std::mem::offset_of!(_cef_window_delegate_t, get_linux_window_properties) - 304usize];
+    ["Offset of field: _cef_window_delegate_t::on_keyboard_event"]
+        [::std::mem::offset_of!(_cef_window_delegate_t, on_keyboard_event) - 312usize];
 };
 #[doc = "\n Implement this structure to handle window events. The functions of this\n structure will be called on the browser process UI thread unless otherwise\n indicated.\n\n NOTE: This struct is allocated client-side.\n"]
 pub type cef_window_delegate_t = _cef_window_delegate_t;
