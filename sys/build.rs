@@ -106,6 +106,35 @@ fn main() -> anyhow::Result<()> {
         } else {
             download_to_versioned(&configured_path, "CEF_PATH does not exist")?
         }
+    } else if let Ok(script) = env::var("AGENTMUX_CEF_SDK_SCRIPT") {
+        // The fork's own CEF lines are not on the public download. The embedding project sets this to a script that
+        // assembles the directory this build script expects (SDK kit plus runtime) and prints its path.
+        println!("cargo::rerun-if-env-changed=AGENTMUX_CEF_SDK_SCRIPT");
+        println!("cargo::rerun-if-changed={script}");
+        let dest = out_dir.join("cef-sdk");
+        // bash on Windows (Git for Windows) reads forward slashes.
+        let bash_path = |path: &str| path.replace('\\', "/");
+        let output = std::process::Command::new("bash")
+            .arg(bash_path(&script))
+            .arg(os_arch.os)
+            .arg(bash_path(&dest.to_string_lossy()))
+            .arg("--download-runtime")
+            .output()?;
+        if !output.status.success() {
+            return Err(anyhow::anyhow!(
+                "{script} failed: {}",
+                String::from_utf8_lossy(&output.stderr)
+            ));
+        }
+        let printed = String::from_utf8_lossy(&output.stdout);
+        let dir = printed
+            .lines()
+            .last()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .ok_or_else(|| anyhow::anyhow!("{script} printed no directory"))?;
+        println!("Using CEF path from {script}: {dir}");
+        PathBuf::from(dir)
     } else {
         resolve_cef_dir(&out_dir)?
     };
